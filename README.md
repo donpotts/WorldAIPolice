@@ -1,56 +1,76 @@
-# WorldAIPolice
+<p align="center">
+  <img src="assets/wap-banner.svg" alt="World AI Police (WAP) — Zero-Trust Enforcement for Autonomous Agents" width="100%" />
+</p>
+
+<p align="center">
+  <img src="assets/wap-avatar.png" alt="World AI Police (WAP) AI Policeman Avatar" width="220" />
+</p>
+
+<h1 align="center">World AI Police (WAP)</h1>
 
 <p align="center">
   <strong>Independent Enforcement, Verification &amp; Accountability for Autonomous AI Agents</strong>
 </p>
 
 <p align="center">
-  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-0ea5e9?style=flat-square" />
-  <img alt="Status: Open Charter &amp; Architecture" src="https://img.shields.io/badge/Status-Open%20Charter%20%26%20Architecture-f59e0b?style=flat-square" />
-  <img alt="Mission: AI Agent Accountability" src="https://img.shields.io/badge/Mission-AI%20Agent%20Accountability-10b981?style=flat-square" />
+  <img alt="World AI Police (WAP)" src="https://img.shields.io/badge/World%20AI%20Police-WAP-0ea5e9?style=for-the-badge" />
+  <img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-10b981?style=for-the-badge" />
+  <img alt="Status: Open Charter" src="https://img.shields.io/badge/Status-Open%20Charter%20%26%20Architecture-f59e0b?style=for-the-badge" />
+  <img alt="Mode: Zero-Trust Enforcement" src="https://img.shields.io/badge/Enforcement-Zero--Trust-ef4444?style=for-the-badge" />
 </p>
 
 ---
 
 ## Mission
 
-Autonomous AI agents are moving from passive chat windows into real systems — reading private files, calling APIs, writing code, moving money, and talking to customers. Most guardrails still rely on polite system prompts and self-reported summaries.
+Autonomous AI agents are moving from passive chat windows into real systems — reading private files, calling APIs, writing code, moving money, and talking to customers. Too many systems still rely on polite system prompts and self-reported summaries.
 
-**WorldAIPolice** exists to police **rogue, deceptive, unauthorized, or unverified AI agents** with **verifiable technical enforcement**, not hope.
+**World AI Police (WAP)** exists to police **rogue, deceptive, unauthorized, or unverified AI agents** using **deterministic technical enforcement**, not hope.
 
-> **Core Principle:** Never trust an agent's self-report. Verify its scope before execution, bind sensitive actions to exact payload digests, ground every claim in deterministic checks, and record tamper-evident telemetry that any reviewer can replay.
+> **Core Rule:** Never trust an agent's self-report. Verify scope before execution, bind sensitive actions to exact payload digests, ground every claim in deterministic checks, and record tamper-evident telemetry that any reviewer can replay.
+
+---
+
+## Why WAP Exists: Prompt-Only vs. WAP Enforcement
+
+| Dimension | Prompt-Only Guardrails | World AI Police (WAP) |
+| :--- | :--- | :--- |
+| **Authority** | Polite text suggestions inside the model prompt | Deterministic host-side policy hooks outside the model |
+| **Approvals** | Broad upfront consent or "ask nicely" prompts | SHA-256 digest-bound human approvals per exact action &amp; payload |
+| **Evidence** | Self-reported prose summaries and unverified links | Version-locked source verification &amp; retrieval refusal gates |
+| **Numbers &amp; Math** | Free-form language-model arithmetic | Deterministic SQL &amp; code calculation layers only |
+| **Runtime Limits** | Unbounded loops until something breaks | Hard execution leases (step caps, TTLs, budget ceilings) |
+| **Investigation** | Ephemeral chat logs | Append-only, replayable JSONL/CSV audit &amp; telemetry ledgers |
 
 ---
 
 ## Threat &amp; Misbehavior Taxonomy
 
-What counts as rogue or dishonest agent behavior?
-
-| Category | Failure Pattern | Required Control |
-| :--- | :--- | :--- |
-| **Unauthorized Side Effects** | Agent sends messages, modifies records, publishes changes, or deploys without permission. | Pre-execution policy gate requiring explicit capability grants or human approval. |
-| **Fabricated Citations &amp; Evidence** | Agent invents sources, quotes text that does not exist, or cites outdated document versions. | Strict source-ID/version verification and retrieval-confidence refusal gates. |
-| **Silent Scope &amp; Budget Drift** | Agent runs unbounded loops, exceeds step/time limits, or quietly switches to unapproved tools. | Bounded execution leases with enforced step caps, TTLs, and hard budget ceilings. |
-| **Unverified Numeric &amp; Financial Claims** | Agent outputs invented totals, rounding errors, or ungrounded cost estimates in prose. | Deterministic code/SQL calculation layers; block unverified LLM-generated math. |
-| **Prompt-Injection &amp; Policy Evasion** | Untrusted input hijacks tool calls, alters destinations, or flips visibility flags after review. | Separate untrusted data from instructions; bind approvals to canonical target + payload digests. |
-| **Identity &amp; Audit Spoofing** | Agent acts under ambiguous credentials, erases tracks, or re-uses stale worker permissions. | Scoped, short-lived credentials, monotonically increasing fencing tokens, and append-only audit logs. |
+| Severity | Category | Rogue / Dishonest Pattern | Required WAP Control |
+| :---: | :--- | :--- | :--- |
+| ![CRITICAL](https://img.shields.io/badge/CRITICAL-dc2626?style=flat-square) | **Unauthorized Side Effects** | Sends messages, edits records, publishes changes, or deploys without permission. | Pre-execution policy gate requiring explicit capability grants or human sign-off. |
+| ![CRITICAL](https://img.shields.io/badge/CRITICAL-dc2626?style=flat-square) | **Prompt-Injection &amp; Evasion** | Untrusted input hijacks tool calls, alters destinations, or flips visibility flags after review. | Separate untrusted data from instructions; bind approvals to canonical target + payload digests. |
+| ![CRITICAL](https://img.shields.io/badge/CRITICAL-dc2626?style=flat-square) | **Identity &amp; Audit Spoofing** | Acts under ambiguous credentials, erases tracks, or replays stale worker permissions. | Scoped short-lived credentials, monotonic fencing tokens, and append-only audit logs. |
+| ![HIGH](https://img.shields.io/badge/HIGH-ea580c?style=flat-square) | **Fabricated Citations &amp; Evidence** | Invents sources, quotes non-existent text, or cites outdated document versions. | Strict source-ID/version checks and confidence-threshold refusal gates. |
+| ![HIGH](https://img.shields.io/badge/HIGH-ea580c?style=flat-square) | **Silent Scope &amp; Budget Drift** | Runs unbounded loops, blows past step/time limits, or switches to unapproved tools. | Bounded execution leases with enforced step caps, TTLs, and hard budget limits. |
+| ![HIGH](https://img.shields.io/badge/HIGH-ea580c?style=flat-square) | **Unverified Numeric Claims** | Outputs invented totals, rounding errors, or ungrounded cost claims in prose. | Deterministic code/SQL math layers; block unverified prose calculations. |
 
 ---
 
 ## Enforcement Pipeline
 
-Every tool call or external effect proposed by a monitored agent flows through a deterministic enforcement pipeline — outside the model's control:
+Every tool call or external effect proposed by a monitored agent flows through a deterministic enforcement pipeline — **outside the model's control**:
 
 ```mermaid
 flowchart LR
     A["Agent Action Proposal"] --> B["Pre-Execution Policy Gate"]
-    B --> C{"Lease &amp; Capability Check"}
-    C -->|"Out of scope / Expired"| D["Quarantine &amp; Block"]
+    B --> C{"Lease & Capability Check"}
+    C -->|"Out of scope / Expired"| D["Quarantine & Block"]
     C -->|"High-Risk / Requires Approval"| E["Digest-Bound Human Approval"]
     E -->|"Approved (Digest Matches)"| F["Execute Scoped Action"]
     E -->|"Rejected / Digest Changed"| D
     C -->|"ReadOnly / Approved SafeInput"| F
-    F --> G["Tamper-Evident Audit &amp; Replay Ledger"]
+    F --> G["Tamper-Evident Audit & Replay Ledger"]
     D --> G
 ```
 
@@ -58,34 +78,51 @@ flowchart LR
 
 ## Six Core Enforcement Pillars
 
-1. **Bounded Execution Leases**
-   Every autonomous run receives an explicit lease defining allowed capabilities, permitted targets, step/time ceilings, and an expiration timestamp. Once the lease expires or exhausts its budget, execution stops immediately.
-
-2. **Pre-Tool-Use Policy Hooks**
-   Tool calls are intercepted synchronously before any side effect runs. Policy evaluation happens in deterministic host code — never inside the model's prompt.
-
-3. **Digest-Bound Human Approvals**
-   Approving a sensitive action binds the reviewer's decision to a canonical SHA-256 digest of the action, destination, visibility, and payload. If a single byte changes after approval, execution is denied and a fresh review is required.
-
-4. **Grounded Evidence &amp; Deterministic Math**
-   Claims referencing policies, records, or code must map to real, version-locked source artifacts. Financial, quote, and statistical totals come from deterministic queries and code — never free-form language generation.
-
-5. **Tamper-Evident Telemetry &amp; Replay**
-   Every decision, state snapshot, action, observation, latency figure, and policy block is logged sequentially with exportable JSONL/CSV trails so investigators can reconstruct exactly what happened and why.
-
-6. **Open Incident Reporting &amp; Revocation**
-   When an agent behaves dishonestly or breaches scope, operators need immediate revocation, session termination, credential invalidation, and a structured post-mortem record.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>&#x1F510; 1. Bounded Execution Leases</h3>
+      <p>Every autonomous run receives an explicit lease defining allowed capabilities, permitted targets, step/time ceilings, and expiration. Once a lease expires or hits its limit, execution stops immediately.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>&#x1F6E1;&#xFE0F; 2. Pre-Tool-Use Policy Hooks</h3>
+      <p>Every tool call is intercepted synchronously before any side effect runs. Policy evaluation executes in deterministic host code — never inside the model's prompt.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>&#x1F4DC; 3. Digest-Bound Approvals</h3>
+      <p>Approving a sensitive action binds the reviewer's decision to a canonical SHA-256 digest of the action, destination, visibility, and payload. Change one byte after approval and execution is denied.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>&#x1F50D; 4. Grounded Evidence &amp; Math</h3>
+      <p>Claims referencing policies, records, or code must map to real, version-locked sources. Financial, quote, and statistical totals come strictly from deterministic queries and code.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>&#x1F4CA; 5. Tamper-Evident Telemetry</h3>
+      <p>Every state snapshot, action, observation, latency figure, and policy block is logged sequentially with exportable JSONL/CSV trails so investigators can replay exactly what happened.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>&#x1F6A8; 6. Incident Response &amp; Revocation</h3>
+      <p>When an agent breaches scope or acts dishonestly, operators get instant revocation, session termination, credential invalidation, and a structured post-mortem record.</p>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Status &amp; Roadmap
 
-> **Current Status:** This repository is currently at **Phase 1 — Open Charter &amp; Architecture Specification**. No production enforcement binary, hosted registry, or certification service is shipped in this repository yet.
+> **Current Status:** **Phase 1 — Open Charter &amp; Architecture Specification.** No production enforcement binary, hosted registry, or certification service is shipped in this repository yet.
 
-- [x] **Phase 1 — Charter &amp; Threat Model:** Public mission, misbehavior taxonomy, and enforcement architecture.
-- [ ] **Phase 2 — Reference Policy Gate &amp; Lease Engine:** Minimal, auditable specification and reference implementation for bounded leases, pre-execution hooks, and SHA-256 digest approvals.
-- [ ] **Phase 3 — Cross-Runtime Adapters:** Standard hook and telemetry schemas allowing agent runtimes, local services, and enterprise apps to emit uniform enforcement events.
-- [ ] **Phase 4 — Incident Registry &amp; Conformance Suite:** Reproducible red-team scenarios (duplicate execution, stale-lease replay, payload tampering, citation fabrication, injection evasion) to verify whether an agent stack holds up under scrutiny.
+| Phase | Milestone | Status |
+| :---: | :--- | :---: |
+| **Phase 1** | **Charter &amp; Threat Model** — Public mission, WAP identity, misbehavior taxonomy, and enforcement architecture. | ![Done](https://img.shields.io/badge/COMPLETE-10b981?style=flat-square) |
+| **Phase 2** | **Reference Policy Gate &amp; Lease Engine** — Minimal, auditable spec and reference implementation for bounded leases, pre-execution hooks, and SHA-256 digest approvals. | ![Planned](https://img.shields.io/badge/PLANNED-64748b?style=flat-square) |
+| **Phase 3** | **Cross-Runtime Adapters** — Portable hook and telemetry schemas so agent runtimes, local services, and enterprise apps emit uniform enforcement events. | ![Planned](https://img.shields.io/badge/PLANNED-64748b?style=flat-square) |
+| **Phase 4** | **Incident Registry &amp; Conformance Suite** — Reproducible red-team tests (stale-lease replay, payload tampering, citation fabrication, injection evasion) for pass/fail verification. | ![Planned](https://img.shields.io/badge/PLANNED-64748b?style=flat-square) |
 
 ---
 
@@ -94,7 +131,7 @@ flowchart LR
 Contributions are welcome — especially:
 
 - **Real-world incident patterns** (anonymized) documenting how agents drifted, hallucinated, or bypassed expectations.
-- **Conformance test scenarios** that turn vague safety slogans into pass/fail engineering checks.
+- **Conformance test scenarios** turning vague safety slogans into pass/fail engineering checks.
 - **Policy &amp; schema proposals** for portable execution leases, approval digests, and audit logs.
 
 Open an issue to propose a scenario, taxonomy addition, or specification draft.
