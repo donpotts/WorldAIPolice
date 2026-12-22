@@ -1,0 +1,10 @@
+# Intermediate video build artifacts
+videos/wap-demo/seg_*.mp4
+videos/wap-demo/console_1080p.webm
+videos/wap-demo/audio/
+videos/wap-demo/overlays/
+videos/wap-demo/qa/
+videos/wap-demo/raw_video/
+videos/wap-demo/concat.txt
+videos/wap-demo/*.png
+videos/wap-demo/*.json

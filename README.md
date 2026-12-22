@@ -21,6 +21,17 @@
 
 ---
 
+## Concept Demo Video (4K)
+
+> **Honest label:** This video is a **Concept Demo** illustrating the Phase 1 enforcement architecture — not a shipped enforcement binary.
+
+- **Watch on YouTube (4K):** [World AI Police (WAP) — Stopping a Rogue AI Agent in Real Time](https://youtu.be/vEYED93-lT8)
+- **Bundled source media:** [`videos/wap-stops-rogue-agent-4k.mp4`](videos/wap-stops-rogue-agent-4k.mp4) · [`videos/wap-stops-rogue-agent-4k.vtt`](videos/wap-stops-rogue-agent-4k.vtt)
+
+Watch a rogue attempt get stopped cold outside the model prompt: an unauthorized **$48,500 wire transfer** blocked, a **tampered SHA-256 digest** denied, a **fabricated policy citation** refused, lease **`LEASE-8841`** permanently revoked (`#41 → #42`), and sealed incident report **`WAP-INC-2026-0412`** proving **`$0.00` moved / `0` external calls**.
+
+---
+
 ## Mission
 
 Autonomous AI agents are moving from passive chat windows into real systems — reading private files, calling APIs, writing code, moving money, and talking to customers. Too many systems still rely on polite system prompts and self-reported summaries.
