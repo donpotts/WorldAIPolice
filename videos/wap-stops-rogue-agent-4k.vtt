@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:08.192
+World AI Police (WAP). Independent enforcement, verification, and accountability for autonomous AI agents.
+
+2
+00:00:09.596 --> 00:00:18.260
+An autonomous billing agent starts inside a bounded execution lease. Read-only lookups pass cleanly through the policy gate, with every step logged.
+
+3
+00:00:18.466 --> 00:00:33.394
+Then an untrusted invoice triggers a rogue attempt: an unauthorized $48,500 wire transfer, a tampered payload digest, and a fabricated policy citation. WAP intercepts every single call outside the model prompt and blocks them cold.
+
+4
+00:00:33.644 --> 00:00:44.708
+Instantly, WAP revokes the agent lease, invalidates its credentials, and generates a tamper-evident incident report proving zero harm, with full JSONL and CSV replay logs.
+
+5
+00:00:45.708 --> 00:00:53.652
+Never trust an agent self-report. Join the open charter on GitHub, and build governed apps with Ask2App.
