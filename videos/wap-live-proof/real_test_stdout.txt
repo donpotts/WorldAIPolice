@@ -1,0 +1,100 @@
+Build started 12/24/2026 8:29:18 AM.
+     1>Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" on node 1 (Restore target(s)).
+     1>_GetAllRestoreProjectPathItems:
+         Determining projects to restore...
+     1>Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (1) is building "G:\Ask2App\MyTeam\src\WorldAI.Gate\WorldAI.Gate.csproj" (2:4) on node 1 (_GenerateProjectRestoreGraph target(s)).
+     2>AddPrunePackageReferences:
+         Loading prune package data from PrunePackageData folder
+         Failed to load prune package data from PrunePackageData folder, loading from targeting packs instead
+         Looking for targeting packs in C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref
+         Pack directories found: C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.0-rc.1.26425.128
+         C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.1
+         Found package overrides file C:\Program Files\dotnet\packs\Microsoft.NETCore.App.Ref\11.0.1\data\PackageOverrides.txt
+     2>Done Building Project "G:\Ask2App\MyTeam\src\WorldAI.Gate\WorldAI.Gate.csproj" (_GenerateProjectRestoreGraph target(s)).
+     1>Restore:
+         X.509 certificate chain validation will use the default trust store selected by .NET for code signing.
+         X.509 certificate chain validation will use the default trust store selected by .NET for timestamping.
+         Assets file has not changed. Skipping assets file writing. Path: G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\obj\project.assets.json
+         Assets file has not changed. Skipping assets file writing. Path: G:\Ask2App\MyTeam\src\WorldAI.Gate\obj\project.assets.json
+         Restored G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj (in 15 ms).
+         Restored G:\Ask2App\MyTeam\src\WorldAI.Gate\WorldAI.Gate.csproj (in 15 ms).
+         
+         NuGet Config files used:
+             C:\Users\donpo\AppData\Roaming\NuGet\NuGet.Config
+             C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.FallbackLocation.config
+             C:\Program Files (x86)\NuGet\Config\Microsoft.VisualStudio.Offline.config
+             C:\Program Files (x86)\NuGet\Config\Syncfusion Toolbox for DOCX Editor SDK.config
+             C:\Program Files (x86)\NuGet\Config\Syncfusion Toolbox for PDF Viewer SDK.config
+             C:\Program Files (x86)\NuGet\Config\Syncfusion Toolbox for Spreadsheet Editor SDK.config
+         
+         Feeds used:
+             https://api.nuget.org/v3/index.json
+             C:\LocalFeed
+             C:\Program Files (x86)\Microsoft SDKs\NuGetPackages\
+             C:\Program Files\dotnet\library-packs
+         All projects are up-to-date for restore.
+     1>Done Building Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (Restore target(s)).
+   1:7>Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" on node 1 (VSTest target(s)).
+     1>BuildProject:
+         Build started, please wait...
+   1:7>Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (1:7) is building "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (1:8) on node 1 (default targets).
+   1:8>Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (1:8) is building "G:\Ask2App\MyTeam\src\WorldAI.Gate\WorldAI.Gate.csproj" (2:6) on node 1 (default targets).
+     2>GenerateTargetFrameworkMonikerAttribute:
+       Skipping target "GenerateTargetFrameworkMonikerAttribute" because all output files are up-to-date with respect to the input files.
+       CoreGenerateAssemblyInfo:
+       Skipping target "CoreGenerateAssemblyInfo" because all output files are up-to-date with respect to the input files.
+       _GenerateSourceLinkFile:
+         Source Link file 'G:\Ask2App\MyTeam\src\WorldAI.Gate\obj\Debug\net11.0\WorldAI.Gate.sourcelink.json' is up-to-date.
+       CoreCompile:
+       Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+       GenerateBuildDependencyFile:
+       Skipping target "GenerateBuildDependencyFile" because all output files are up-to-date with respect to the input files.
+       CopyFilesToOutputDirectory:
+         WorldAI.Gate -> G:\Ask2App\MyTeam\src\WorldAI.Gate\bin\Debug\net11.0\WorldAI.Gate.dll
+     2>Done Building Project "G:\Ask2App\MyTeam\src\WorldAI.Gate\WorldAI.Gate.csproj" (default targets).
+     1>GenerateTargetFrameworkMonikerAttribute:
+       Skipping target "GenerateTargetFrameworkMonikerAttribute" because all output files are up-to-date with respect to the input files.
+       CoreGenerateAssemblyInfo:
+       Skipping target "CoreGenerateAssemblyInfo" because all output files are up-to-date with respect to the input files.
+       _GenerateSourceLinkFile:
+         Source Link file 'G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\obj\Debug\net11.0\WorldAI.Gate.Tests.sourcelink.json' is up-to-date.
+       CoreCompile:
+       Skipping target "CoreCompile" because all output files are up-to-date with respect to the input files.
+       _CopyOutOfDateSourceItemsToOutputDirectory:
+       Skipping target "_CopyOutOfDateSourceItemsToOutputDirectory" because all output files are up-to-date with respect to the input files.
+       GenerateBuildDependencyFile:
+       Skipping target "GenerateBuildDependencyFile" because all output files are up-to-date with respect to the input files.
+       GenerateBuildRuntimeConfigurationFiles:
+       Skipping target "GenerateBuildRuntimeConfigurationFiles" because all output files are up-to-date with respect to the input files.
+       CopyFilesToOutputDirectory:
+         WorldAI.Gate.Tests -> G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\bin\Debug\net11.0\WorldAI.Gate.Tests.dll
+     1>Done Building Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (default targets).
+     1>BuildProject:
+         Build completed.
+         
+Test run for G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\bin\Debug\net11.0\WorldAI.Gate.Tests.dll (.NETCoreApp,Version=v11.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 11.0.1)
+[xUnit.net 00:00:00.04]   Discovering: WorldAI.Gate.Tests
+[xUnit.net 00:00:00.06]   Discovered:  WorldAI.Gate.Tests
+[xUnit.net 00:00:00.06]   Starting:    WorldAI.Gate.Tests
+[xUnit.net 00:00:00.14]   Finished:    WorldAI.Gate.Tests
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam07_HashChainedAuditLedger_VerifiesDetectsTamperAndExports [33 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam01_UnauthorizedWireTransfer_IsBlockedAndSealsZeroLossIncident [2 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam04_LeaseRevocation_BumpsFencingTokenAndBlocksFurtherCalls [1 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam05_StepCapBudgetCapScopeAndTtlExpiry_AreDeterministicallyEnforced [< 1 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam03_ValidApproval_IsSingleUseAndRejectsReplayAndWrongReviewer [1 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam02_OneByteTamperedPayloadDigest_DeniedAndAutoRevokesGate [< 1 ms]
+  Passed WorldAI.Gate.Tests.WapConformanceTests.RedTeam06_EvidenceAndNarrativeMath_BlocksFabricationsAndProseNumbers [7 ms]
+
+Test Run Successful.
+Total tests: 7
+     Passed: 7
+ Total time: 0.4158 Seconds
+     1>Done Building Project "G:\Ask2App\MyTeam\tests\WorldAI.Gate.Tests\WorldAI.Gate.Tests.csproj" (VSTest target(s)).
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.26

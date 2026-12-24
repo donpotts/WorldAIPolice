@@ -1,0 +1,5 @@
+file 'h:/repos/WorldAIPolice/videos/wap-live-proof/seg_title.mp4'
+file 'h:/repos/WorldAIPolice/videos/wap-live-proof/seg_leadin.mp4'
+file 'h:/repos/WorldAIPolice/videos/wap-live-proof/seg_live.mp4'
+file 'h:/repos/WorldAIPolice/videos/wap-live-proof/seg_tests.mp4'
+file 'h:/repos/WorldAIPolice/videos/wap-live-proof/seg_closing.mp4'

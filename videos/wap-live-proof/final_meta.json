@@ -1,0 +1,14 @@
+{
+  "titleDur": 12.296,
+  "leadinDur": 13.88,
+  "finalLiveDur": 59.52,
+  "testsDur": 13.096,
+  "closeDur": 8.752,
+  "finalDur": 107.593359,
+  "tNormal": 1.349,
+  "tRogue": 17.004,
+  "tRevoke": 40.857,
+  "aNormal": 1.349,
+  "aRogue": 17.102999999999998,
+  "aRevoke": 41.016999999999996
+}
