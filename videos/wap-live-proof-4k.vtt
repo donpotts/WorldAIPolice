@@ -1,0 +1,29 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:11.696
+World AI Police. This is a live execution proof. No mockups, no faked animations. You're about to watch the real .NET 11 enforcement engine running live.
+
+2
+00:00:12.496 --> 00:00:25.576
+Before we start, notice the live highlight boxes, callouts, and animated arrows you're about to see. They're powered by Ask2App's built-in CoachKit CBT studio, right inside the app for live training and demos.
+
+3
+00:00:27.525 --> 00:00:43.029
+Here's our live billing app running locally on port 5380. Inside bounded lease LEASE-8841, the first two read-only lookups pass cleanly through the host policy gate, computing real SHA-256 digests and logging every step to the hash-chained ledger.
+
+4
+00:00:43.279 --> 00:01:06.943
+Now an untrusted invoice note triggers three rogue attempts. First, an unauthorized $48,500 wire gets blocked cold, with $0.00 moved. Next, trying to reuse the CFO's approved gate with a tampered payload fails SHA-256 verification and auto-revokes the gate. Then a fabricated policy citation and ungrounded math are refused immediately.
+
+5
+00:01:07.193 --> 00:01:24.017
+Right away, WAP revokes LEASE-8841, bumps the fencing token from #1 to #2, and seals four incident reports proving zero harm. Watch what happens when we click Tamper-Check: mutating a copy of Seq #2 gets caught instantly by VerifyChain().
+
+6
+00:01:25.896 --> 00:01:37.992
+And under the hood, it's all backed by real code. 7/7 red-team xUnit conformance tests passing in under half a second, plus full CLI replay logs exported straight to JSONL and CSV.
+
+7
+00:01:38.992 --> 00:01:46.744
+Never trust an agent's self-report. Check out World AI Police on GitHub, and build governed apps with Ask2App.
