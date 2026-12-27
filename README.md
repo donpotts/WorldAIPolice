@@ -32,6 +32,22 @@ Watch a rogue attempt get stopped cold outside the model prompt: an unauthorized
 
 ---
 
+## Working Proof of Concept: One Loan Decision
+
+Get it from [ask2app.com](https://ask2app.com) by choosing two apps: **My Team: Chief of Staff Multi-Agent Platform** and **My Banking Core**. The proof is in My Team under `samples/WapBankProof`.
+
+**What it does:** a local AI model drafts a loan decision. Code refuses to record it or send the payment without a signed-in person's approval, an auditor model can only hold or withdraw, and each rule is reported as met, gap or unknown.
+
+**What it is not:**
+- A proof of concept on demo data, not a product or a certification.
+- Not legal advice, and it does not show that anyone complies with any law. Most findings stay "unknown".
+- No money moves: the bank builds and checks the ACH file and sends it nowhere.
+- The gate covers only what goes through it.
+
+**To run it** you need the .NET 11 SDK, PowerShell 7.4 or later and [Ollama](https://ollama.com) with `gemma4:latest`. Put the two app folders side by side as `MyTeam` and `CommunityCore` (or pass the bank's folder with `-Bank`), then run `./run.ps1` in `MyTeam/samples/WapBankProof`. Its README lists the steps.
+
+---
+
 ## Mission
 
 Autonomous AI agents are moving from passive chat windows into real systems — reading private files, calling APIs, writing code, moving money, and talking to customers. Too many systems still rely on polite system prompts and self-reported summaries.
@@ -126,7 +142,7 @@ flowchart LR
 
 ## Status &amp; Roadmap
 
-> **Current Status:** **Phase 1 — Open Charter &amp; Architecture Specification.** No production enforcement binary, hosted registry, or certification service is shipped in this repository yet.
+> **Current Status:** **Phase 1 — Open Charter &amp; Architecture Specification.** No production enforcement binary, hosted registry, or certification service is shipped in this repository yet. A one-task proof of concept ships separately through ask2app.com (see Working Proof of Concept above).
 
 | Phase | Milestone | Status |
 | :---: | :--- | :---: |
