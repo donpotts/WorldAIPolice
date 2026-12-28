@@ -1,0 +1,155 @@
+<style>
+    .cbt-modal-card .myui-between { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .cbt-modal-card .myui-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .cbt-modal-card .myui-stack { display:flex; flex-direction:column; gap:8px; }
+    .cbt-modal-card .myui-grid-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:12px; }
+    .cbt-modal-card .myui-card { border:1px solid var(--myui-border); border-radius:12px; padding:12px; background:var(--myui-surface); }
+    .cbt-modal-card .myui-btn { padding:6px 12px; border-radius:8px; border:1px solid var(--myui-border); background:var(--myui-surface); color:var(--myui-text); cursor:pointer; font:inherit; }
+    .cbt-modal-card .myui-btn-primary { background:var(--myui-accent); border-color:var(--myui-accent); color:#fff; }
+    .cbt-modal-card .myui-input, .cbt-modal-card .myui-select, .cbt-modal-card .myui-textarea { width:100%; padding:6px 10px; border:1px solid var(--myui-border); border-radius:8px; background:var(--myui-surface); color:var(--myui-text); font:inherit; }
+    .cbt-modal-card .myui-label { display:block; font-size:0.78rem; font-weight:600; color:var(--myui-text-muted); margin-bottom:2px; }
+    .cbt-modal-card .myui-muted { font-size:0.84rem; color:var(--myui-text-muted); }
+    .cbt-modal-card input[type="checkbox"], .cbt-modal-card input[type="radio"] { width:auto !important; flex:0 0 auto; margin:0; }
+    .cbt-modal-card label.myui-row { flex-wrap:nowrap; }
+</style>
+<div class="modal-backdrop" id="modalCbtCoach" style="display:none; position:fixed; inset:0; z-index:90; background:rgba(15,23,42,0.55); backdrop-filter:blur(6px); align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-card cbt-modal-card" style="width:min(880px,100%); max-height:94vh; overflow-y:auto; background:var(--myui-surface,#fff); color:var(--myui-text,#162420); border:1px solid var(--myui-border,#d9dfd7); border-radius:16px; padding:14px 18px; box-shadow:0 24px 60px rgba(0,0,0,0.28);">
+      <div class="myui-between" style="margin-bottom:10px;">
+        <div><strong style="font-size:1.08rem;">CBT Recorder &middot; Built-in Demo &amp; Training Studio</strong><div class="myui-muted">Record screen &amp; audio demos, follow timed coaching cues, and export MP4/WebM inside this app.</div></div>
+        <div class="myui-row"><button type="button" class="myui-btn" id="btnCbtMinimize">Minimize</button><button type="button" class="myui-btn" id="btnCbtClose">Close</button></div>
+      </div>
+      <div class="cbt-tabs myui-row" id="cbtTabRow" style="margin-bottom:10px;">
+        <button type="button" class="myui-btn cbt-tab active" id="cbtTab-recorder">Recorder</button>
+        <button type="button" class="myui-btn cbt-tab" id="cbtTab-plan">Plan</button>
+        <button type="button" class="myui-btn cbt-tab" id="cbtTab-training">Training</button>
+        <button type="button" class="myui-btn cbt-tab" id="cbtTab-study">Study</button>
+        <button type="button" class="myui-btn cbt-tab" id="cbtTab-audio">Audio</button>
+        <button type="button" class="myui-btn cbt-tab" id="cbtTab-options">Options</button>
+      </div>
+      <div id="cbtPane-recorder" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="cbt-stage" style="position:relative; border-radius:12px; overflow:hidden; background:#0d2320; min-height:180px;">
+          <video id="cbtPreviewVideo" autoplay muted playsinline class="cbt-video" style="width:100%; max-height:300px; display:block;"></video>
+          <div class="cbt-badge" id="cbtStageBadge" style="display:none;"></div>
+          <div class="cbt-overlay" id="cbtStageOverlay" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#e2e8f0; padding:16px; text-align:center;"><span>Click <strong>Share Screen</strong> to pick this window, a tab, or your display.</span></div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;" id="cbtControlRow">
+          <select id="cbtOptCaptureSource" class="myui-select" style="width:auto; min-width:175px;"><option value="this-app">This app</option><option value="screen">Screen / Window / Any Tab</option></select>
+          <button type="button" class="cbt-media-btn primary" id="btnCbtShare" title="Share screen">&#128421;</button>
+          <button type="button" class="cbt-media-btn danger" id="btnCbtRecord" style="display:none;" title="Start recording">&#9679;</button>
+          <button type="button" class="cbt-media-btn" id="btnCbtPause" style="display:none;" title="Pause">&#10074;&#10074;</button>
+          <button type="button" class="cbt-media-btn danger" id="btnCbtStop" style="display:none;" title="Stop">&#9632;</button>
+          <button type="button" class="cbt-media-btn" id="btnCbtChange" style="display:none;" title="Change screen">&#8635;</button>
+          <button type="button" class="cbt-media-btn" id="btnCbtStopShare" style="display:none;" title="Stop sharing">&#10005;</button>
+          <button type="button" class="cbt-media-btn" id="btnCbtCancelCount" style="display:none;" title="Cancel countdown">&#10005;</button>
+          <button type="button" class="cbt-media-btn" id="btnCbtMarkMoment" style="display:none;" title="Mark a moment (M)">&#9873;</button>
+          <button type="button" class="myui-btn" id="btnCbtEventCapture" title="Capture clicks, inputs, and routes without screen sharing">Record Actions Only</button>
+          <button type="button" class="myui-btn" id="btnCbtPrivacyShield" title="Find and mask sensitive text on this page before recording">Mask Sensitive Data</button>
+          <a class="cbt-media-btn primary" id="btnCbtDownloadLatest" style="display:none;" download="" title="Download">&#11015;</a>
+          <button type="button" class="cbt-media-btn" id="btnCbtPopout" title="Pop-out controls">&#10697;</button>
+          <button type="button" class="myui-btn" id="btnCbtJumpAudio" style="margin-left:auto;">Audio</button>
+          <button type="button" class="myui-btn" id="btnCbtJumpOptions">Options</button>
+        </div>
+        <div class="myui-muted" id="cbtSummaryLine"></div>
+        <div class="myui-card" id="cbtStatusNotice" style="display:none; padding:10px;"></div>
+        <div class="cbt-card-box myui-card" id="cbtCoachingPanel">
+          <div class="myui-between" style="margin-bottom:6px;"><strong>Live Coaching &amp; Checklist</strong><button type="button" class="myui-btn" id="btnCbtCopyScript">Copy Script</button></div>
+          <div class="cbt-cue-banner" id="cbtActiveCue" style="display:none;"></div>
+          <div class="myui-muted" id="cbtNextCue"></div>
+          <div id="cbtChecklist" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
+        </div>
+        <div id="cbtRecordingsSection" style="display:none; flex-direction:column; gap:8px;"><strong>Recorded Demos</strong><div id="cbtRecordingsList" style="display:flex; flex-direction:column; gap:8px;"></div></div>
+      </div>
+      <div id="cbtPane-plan" style="display:none; flex-direction:column; gap:10px;">
+        <div class="myui-card myui-stack">
+          <div class="myui-row" style="justify-content:space-between;">
+            <div class="myui-row" style="flex:1; min-width:200px;">
+              <label class="myui-label" style="margin:0;">Active Plan</label>
+              <select id="cbtPlanSelect" class="myui-select" style="flex:1; min-width:160px;"></select>
+              <button type="button" class="myui-btn" id="btnCbtPlanDelete" title="Delete active plan">Delete</button>
+            </div>
+            <div class="myui-row">
+              <select id="cbtPlanTemplateSelect" class="myui-select" style="width:auto; min-width:170px;"></select>
+              <button type="button" class="myui-btn myui-btn-primary" id="btnCbtPlanNew">New Plan</button>
+            </div>
+          </div>
+          <div class="myui-row">
+            <button type="button" class="myui-btn myui-btn-primary" id="btnCbtPlanPlayGuided">Play Guided</button>
+            <button type="button" class="myui-btn" id="btnCbtPlanPlayTest">Skill Check</button>
+            <button type="button" class="myui-btn" id="btnCbtPlanAddStep">Add Step</button>
+            <button type="button" class="myui-btn" id="btnCbtPlanCopyChapters">Copy Chapters</button>
+            <button type="button" class="myui-btn" id="btnCbtPlanImport">Import</button>
+            <input type="file" id="cbtPlanImportFile" accept=".json,application/json" style="display:none;" />
+            <button type="button" class="myui-btn" id="btnCbtPlanExport">Export</button>
+          </div>
+        </div>
+        <div class="cbt-plan-banner" id="cbtPlanActiveBanner" style="display:none;"></div>
+        <div id="cbtPlanSegments" class="myui-stack"></div>
+        <div class="myui-card myui-stack" id="cbtPlanKitCard">
+          <div class="myui-between">
+            <strong>Demo Kit, Captions &amp; Privacy</strong>
+            <span class="cbt-status-pill notRecorded" id="cbtKitCaptionStatus">No recorded steps</span>
+          </div>
+          <div class="cbt-kit-row">
+            <button type="button" class="myui-btn" id="btnCbtKitVtt">Export VTT</button>
+            <button type="button" class="myui-btn" id="btnCbtKitSrt">Export SRT</button>
+            <button type="button" class="myui-btn" id="btnCbtKitGuide">Export Guide (.md)</button>
+            <button type="button" class="myui-btn myui-btn-primary" id="btnCbtKitBundle">Export Demo Kit</button>
+          </div>
+          <div class="cbt-kit-row">
+            <input type="text" id="cbtKitCustomPhrases" class="myui-input" placeholder="Extra names or phrases to mask (comma-separated)" style="flex:1; min-width:180px;" />
+            <button type="button" class="myui-btn" id="btnCbtKitScanMask">Scan &amp; Mask Page</button>
+            <button type="button" class="myui-btn" id="btnCbtKitClearMask">Clear Masks</button>
+            <span class="myui-muted" id="cbtKitMaskStatus" style="font-size:12px;"></span>
+          </div>
+        </div>
+        <div id="cbtPlanAttempts" class="myui-stack"></div>
+      </div>
+      <div id="cbtPane-training" style="display:none; flex-direction:column; gap:10px;">
+        <div id="cbtTrainingKpis" class="cbt-kpi-grid"></div>
+        <div class="myui-row">
+          <button type="button" class="myui-btn" id="btnCbtTrainingExportCsv">Export CSV</button>
+          <button type="button" class="myui-btn" id="btnCbtTrainingExportJson">Export JSON</button>
+          <button type="button" class="myui-btn myui-btn-primary" id="btnCbtTrainingSync" style="display:none;">Sync Now</button>
+          <button type="button" class="myui-btn" id="btnCbtTrainingClear" style="margin-left:auto;">Clear Local History</button>
+        </div>
+        <div id="cbtTrainingSchedule" class="myui-stack"></div>
+        <div id="cbtTrainingFriction" class="myui-stack"></div>
+      </div>
+      <div id="cbtPane-study" style="display:none; flex-direction:column; gap:10px;">
+        <div id="cbtStudyLmsBanner" class="cbt-lms-banner"></div>
+        <div class="myui-card myui-stack">
+          <div class="myui-row" style="justify-content:space-between;">
+            <div class="myui-row" style="flex:1; min-width:200px;">
+              <label class="myui-label" style="margin:0;">Deck</label>
+              <select id="cbtStudyDeckSelect" class="myui-select" style="flex:1; min-width:170px;"></select>
+              <button type="button" class="myui-btn" id="btnCbtStudyDeleteDeck">Delete</button>
+            </div>
+            <div class="myui-row">
+              <button type="button" class="myui-btn myui-btn-primary" id="btnCbtStudyFromPlan">Generate from Plan</button>
+              <button type="button" class="myui-btn" id="btnCbtStudyImport">Import Deck / Topic</button>
+              <input type="file" id="cbtStudyImportFile" accept=".json,application/json" style="display:none;" />
+              <button type="button" class="myui-btn" id="btnCbtStudyExportDeck">Export Deck</button>
+              <button type="button" class="myui-btn" id="btnCbtStudyExportLms">Export My LMS Topic</button>
+            </div>
+          </div>
+        </div>
+        <div id="cbtStudyStage"></div>
+      </div>
+      <div id="cbtPane-audio" style="display:none; flex-direction:column; gap:12px;">
+        <div class="myui-grid-cards">
+          <div class="myui-card myui-stack"><strong>Audio Sources</strong><label class="myui-row"><input type="checkbox" id="cbtOptSystemAudio" /> <span>System / tab audio</span></label><div><label class="myui-label">System Volume: <span id="cbtValSystemGain">100</span>%</label><input type="range" id="cbtOptSystemGain" min="0" max="200" step="5" value="100" style="width:100%;" /></div><label class="myui-row"><input type="checkbox" id="cbtOptMic" /> <span>Microphone narration</span></label><div class="myui-row"><select id="cbtOptMicDevice" class="myui-select" style="flex:1;"><option value="">Default microphone</option></select><button type="button" class="myui-btn" id="btnCbtDetectMic">Detect</button></div><div><label class="myui-label">Microphone Volume: <span id="cbtValMicGain">100</span>%</label><input type="range" id="cbtOptMicGain" min="0" max="200" step="5" value="100" style="width:100%;" /></div></div>
+          <div class="myui-card myui-stack"><strong>Audio Processing &amp; Mic Test</strong><label class="myui-row"><input type="checkbox" id="cbtOptEcho" /> <span>Echo cancellation</span></label><label class="myui-row"><input type="checkbox" id="cbtOptNoise" /> <span>Noise suppression</span></label><label class="myui-row"><input type="checkbox" id="cbtOptAgc" /> <span>Automatic gain control</span></label><select id="cbtOptAudioBitrate" class="myui-select"><option value="64">64 kbps</option><option value="96">96 kbps</option><option value="128">128 kbps</option><option value="192">192 kbps</option><option value="256">256 kbps</option></select><div class="cbt-meter-track"><div class="cbt-meter-fill" id="cbtMicMeterFill"></div></div><div class="myui-row"><button type="button" class="myui-btn" id="btnCbtMicTest">Test Microphone</button><span class="myui-muted" id="cbtMicTestStatus">Idle</span></div></div>
+        </div>
+        <div class="myui-between"><button type="button" class="myui-btn" id="btnCbtResetAudio">Reset Audio Defaults</button><button type="button" class="myui-btn myui-btn-primary" id="btnCbtSaveAudio">Save Audio Settings</button></div>
+      </div>
+      <div id="cbtPane-options" style="display:none; flex-direction:column; gap:10px;">
+        <div class="myui-grid-cards">
+          <div class="myui-card myui-stack"><strong>Automation &amp; Hotkeys</strong><label class="myui-row"><input type="checkbox" id="cbtOptAutoStart" /> <span>Auto-open screen picker on entering CBT</span></label><label class="myui-row"><input type="checkbox" id="cbtOptAutoRecord" /> <span>Auto-record immediately after screen is picked</span></label><label class="myui-row"><input type="checkbox" id="cbtOptAutoDownload" /> <span>Auto-download file when recording stops</span></label><label class="myui-row"><input type="checkbox" id="cbtOptHotkeys" /> <span>Enable keyboard hotkeys</span></label><div class="myui-row"><label class="myui-label" style="min-width:95px;margin:0;">Toggle Hotkey</label><input type="text" id="cbtOptToggleHotkey" class="myui-input" value="Alt+Shift+R" readonly style="flex:1;" /><button type="button" class="myui-btn" id="btnBindToggleHotkey">Set</button></div><div class="myui-row"><label class="myui-label" style="min-width:95px;margin:0;">Pause Hotkey</label><input type="text" id="cbtOptPauseHotkey" class="myui-input" value="Alt+Shift+P" readonly style="flex:1;" /><button type="button" class="myui-btn" id="btnBindPauseHotkey">Set</button></div><div class="myui-row"><div style="flex:1;"><label class="myui-label">Countdown (s)</label><input type="number" id="cbtOptCountdown" class="myui-input" min="0" max="30" value="0" /></div><div style="flex:1;"><label class="myui-label">Auto-Stop (s)</label><input type="number" id="cbtOptMaxDuration" class="myui-input" min="0" max="7200" value="0" /></div></div></div>
+          <div class="myui-card myui-stack"><strong>Capture &amp; Format</strong><label class="myui-row"><input type="checkbox" id="cbtOptPreview" /> <span>Show live preview stage while recording</span></label><select id="cbtOptMaxHeight" class="myui-select"><option value="0">Native (no cap)</option><option value="1080">1080p</option><option value="720">720p</option></select><select id="cbtOptFormat" class="myui-select"><option value="mp4">MP4 (fallback WebM)</option><option value="webm">WebM</option></select><div class="myui-muted" id="cbtMp4SupportBadge"></div><div class="myui-row"><div style="flex:1;"><label class="myui-label">Frame Rate</label><select id="cbtOptFps" class="myui-select"><option value="30">30 fps</option><option value="60">60 fps</option></select></div><div style="flex:1;"><label class="myui-label">Bitrate (kbps)</label><input type="number" id="cbtOptVideoBitrate" class="myui-input" min="250" max="20000" step="250" value="4000" /></div></div><div><label class="myui-label">Filename Prefix</label><input type="text" id="cbtOptPrefix" class="myui-input" value="myteam-cbt" /></div></div>
+        </div>
+        <div class="myui-card myui-stack"><div class="myui-between"><label class="myui-row"><input type="checkbox" id="cbtOptCoachingEnabled" /> <strong>Show timed coaching prompts &amp; checklist</strong></label><div class="myui-row"><input type="number" id="cbtOptCueSeconds" class="myui-input" min="2" max="60" value="6" style="width:72px;" /><button type="button" class="myui-btn" id="btnCbtResetScript">Reset Script</button></div></div><textarea id="cbtCoachingScript" class="myui-textarea" rows="2"></textarea></div>
+        <div class="myui-between"><button type="button" class="myui-btn" id="btnCbtResetAll">Reset All Defaults</button><span class="myui-muted" id="cbtVersionBadge" style="font-size:0.78rem;">CoachKit CBT v2.5.0-beta.1</span><div class="myui-row"><button type="button" class="myui-btn" id="btnCbtSaveOptions">Save Options</button><button type="button" class="myui-btn myui-btn-primary" id="btnCbtSaveReady">Save &amp; Ready</button></div></div>
+      </div>
+    </div>
+  </div>
+<div class="cbt-floating-hud" id="cbtFloatingHud" style="display:none;"><div class="cbt-hud-drag" id="cbtHudDrag" title="Drag to move"><span id="cbtHudStatus">CBT Ready</span><div class="myui-row"><button type="button" class="myui-btn" id="btnCbtHudOpen">Open</button><button type="button" class="myui-btn" id="btnCbtHudHide" title="Hide">&times;</button></div></div><div class="cbt-hud-controls" id="cbtHudControls"><button type="button" class="cbt-media-btn danger" id="btnCbtHudShare" style="display:none;" title="Share the screen and record" aria-label="Share the screen and record">&#9210;</button><button type="button" class="cbt-media-btn danger" id="btnCbtHudRecord" style="display:none;" title="Start recording" aria-label="Start recording">&#9210;</button><button type="button" class="cbt-media-btn" id="btnCbtHudPause" style="display:none;" title="Pause recording" aria-label="Pause recording">&#10074;&#10074;</button><button type="button" class="cbt-media-btn danger" id="btnCbtHudStop" style="display:none;" title="Stop and save" aria-label="Stop and save">&#9632;</button><button type="button" class="cbt-media-btn" id="btnCbtHudMoment" style="display:none;" title="Mark a moment (M)" aria-label="Mark a moment">&#9873;</button></div><div class="myui-muted" id="cbtHudCue" style="font-size:0.78rem;"></div></div>

@@ -1,0 +1,57 @@
+/* The recorder's dialog reads these names; here they follow the app's own light and dark colours and its accent. */
+:root {
+  --myui-surface: #ffffff;
+  --myui-surface-alt: #f1f5f9;
+  --myui-text: #0f172a;
+  --myui-text-muted: #475569;
+  --myui-border: #cbd5e1;
+  --myui-accent: rgb(var(--color-brand-600, 79 70 229));
+}
+.dark {
+  --myui-surface: #0f172a;
+  --myui-surface-alt: #1e293b;
+  --myui-text: #f1f5f9;
+  --myui-text-muted: #cbd5e1;
+  --myui-border: #334155;
+}
+
+/* The recorder wears the app's own look: its font, text size, accent, and the corner and shadow style of the chosen Look. */
+#modalCbtCoach, #cbtFloatingHud { font-family: inherit; font-size: 1rem; }
+#modalCbtCoach { color: var(--myui-text); }
+#modalCbtCoach *, #cbtFloatingHud * { font-family: inherit; }
+#modalCbtCoach input[type="checkbox"], #modalCbtCoach input[type="radio"], #modalCbtCoach input[type="range"] { accent-color: var(--myui-accent); }
+#modalCbtCoach button, #modalCbtCoach input:not([type="checkbox"]):not([type="radio"]), #modalCbtCoach select, #modalCbtCoach textarea { font: inherit; color: var(--myui-text); background-color: var(--myui-surface); border-color: var(--myui-border); min-height: 2.25rem; }
+#modalCbtCoach button:focus-visible, #modalCbtCoach input:focus-visible, #modalCbtCoach select:focus-visible, #modalCbtCoach textarea:focus-visible,
+#cbtFloatingHud button:focus-visible { outline: 2px solid var(--myui-accent); outline-offset: 2px; }
+#modalCbtCoach .cbt-modal-card { background: var(--myui-surface); color: var(--myui-text); border: 1px solid var(--myui-border); border-radius: 1rem; box-shadow: 0 20px 45px rgb(15 23 42 / 0.25); }
+#modalCbtCoach .myui-card { background: var(--myui-surface); border: 1px solid var(--myui-border); border-radius: 0.75rem; padding: 0.75rem; }
+#modalCbtCoach button, #modalCbtCoach input:not([type="checkbox"]):not([type="radio"]), #modalCbtCoach select, #modalCbtCoach textarea { border-radius: 0.75rem; }
+html[data-look="fluent"] #modalCbtCoach .cbt-modal-card { border-radius: 8px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
+html[data-look="fluent"] #modalCbtCoach .myui-card, html[data-look="fluent"] #modalCbtCoach button, html[data-look="fluent"] #modalCbtCoach input,
+html[data-look="fluent"] #modalCbtCoach select, html[data-look="fluent"] #modalCbtCoach textarea { border-radius: 4px; }
+html[data-look="material"] #modalCbtCoach .cbt-modal-card { border-radius: 28px; }
+html[data-look="material"] #modalCbtCoach .myui-card { border-radius: 16px; }
+html[data-look="material"] #modalCbtCoach button { border-radius: 9999px; }
+html[data-look="material"] #modalCbtCoach input:not([type="checkbox"]):not([type="radio"]), html[data-look="material"] #modalCbtCoach select, html[data-look="material"] #modalCbtCoach textarea { border-radius: 12px; }
+html[data-look="glass"] #modalCbtCoach .cbt-modal-card { border-radius: 28px; }
+html[data-look="glass"] #modalCbtCoach .myui-card { border-radius: 18px; }
+html[data-density="compact"] #modalCbtCoach button, html[data-density="compact"] #modalCbtCoach input, html[data-density="compact"] #modalCbtCoach select { min-height: 1.9rem; }
+html[data-density="spacious"] #modalCbtCoach button, html[data-density="spacious"] #modalCbtCoach input, html[data-density="spacious"] #modalCbtCoach select { min-height: 2.75rem; }
+/* Chosen and main buttons keep the accent (this block comes last so the general button rule above does not hide it). */
+#modalCbtCoach button.myui-btn-primary, #modalCbtCoach button.cbt-tab.active { background-color: var(--myui-accent); border-color: var(--myui-accent); color: #fff; }
+
+/* The floating recorder box is dark in every mode (set in coachkit-cbt.css), so its text and buttons are light on dark in light mode too. */
+#cbtFloatingHud, #cbtFloatingHud * { color: #f8fafc; }
+#cbtFloatingHud .myui-muted { color: #cbd5e1; font-size: 0.8rem; }
+#cbtFloatingHud button.myui-btn { font: inherit; min-height: 1.75rem; padding: 2px 10px; background-color: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.28); border-radius: 8px; color: #f8fafc; cursor: pointer; }
+#cbtFloatingHud button.myui-btn:hover { background-color: rgba(255,255,255,0.20); }
+#cbtFloatingHud button.cbt-media-btn { min-height: 28px; background-color: #1e293b; border-color: #475569; }
+#cbtFloatingHud button.cbt-media-btn.primary { background-color: #2563eb; border-color: #2563eb; }
+#cbtFloatingHud button.cbt-media-btn.danger { background-color: #dc2626; border-color: #dc2626; }
+
+/* Every label in the recorder is at least 12px. */
+#modalCbtCoach .btn-sm { font-size: 0.8125rem; min-height: 1.75rem; padding: 2px 10px; }
+
+/* The dimmed backdrop never blocks the app's top bar: clicks pass through it, only the dialog itself takes clicks. */
+#modalCbtCoach.modal-backdrop { pointer-events: none; }
+#modalCbtCoach .cbt-modal-card { pointer-events: auto; }

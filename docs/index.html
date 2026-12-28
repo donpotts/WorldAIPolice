@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>World AI Police Swag — Zero-Trust Enforcement Apparel</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./coachkit/cbt-theme.css" />
+  <link rel="stylesheet" href="./coachkit/coachkit-cbt.css" />
+  <link rel="stylesheet" href="./coachkit/coachkit-overlay.css" />
+  <link rel="stylesheet" href="./app.css" />
+</head>
+<body>
+  <div id="previewBanner" class="wap-top-notice" role="status">
+    <strong>Preview Mode:</strong> Ordering is currently disabled while we finalize print fulfillment and payment activation.
+  </div>
+
+  <header class="wap-header">
+    <div class="wap-header-inner">
+      <a class="wap-brand" href="#shop">
+        <img src="./assets/wap-avatar.png" alt="World AI Police emblem" class="wap-brand-logo" />
+        <div>
+          <div class="wap-brand-title">World AI Police Swag</div>
+          <div class="wap-brand-sub">Zero-Trust Enforcement Apparel</div>
+        </div>
+      </a>
+
+      <nav class="wap-nav" aria-label="Store navigation">
+        <a href="#shop" class="wap-nav-link">T-Shirts</a>
+        <a href="#payments" class="wap-nav-link">Payments</a>
+        <button type="button" id="btnTopCbt" class="wap-btn wap-btn-subtle" title="Open CoachKit CBT Studio">CBT</button>
+        <button type="button" id="btnCartOpen" class="wap-btn wap-btn-primary" data-testid="open-cart">
+          Cart <span id="cartCountBadge" class="wap-cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="wap-hero">
+      <div class="wap-hero-inner">
+        <div class="wap-hero-copy">
+          <div class="wap-eyebrow"><span class="wap-dot"></span> Coming Soon · Preview Drop</div>
+          <h1>Zero-Trust Enforcement.<br />Now Wearable.</h1>
+          <p class="wap-hero-sub">
+            Heavyweight 6.1 oz ring-spun cotton tees built for AI builders, security engineers, and autonomous-agent skeptics. Browse designs and estimate totals now — live ordering opens soon.
+          </p>
+          <div class="wap-hero-actions">
+            <a href="#shop" class="wap-btn wap-btn-primary wap-btn-lg">Preview T-Shirts</a>
+            <button type="button" id="btnHeroCheckoutInfo" class="wap-btn wap-btn-ghost wap-btn-lg">Payment Status</button>
+          </div>
+          <div class="wap-hero-trust">
+            <span>Stripe Card Planned</span>
+            <span>PayPal Planned</span>
+            <span>Live Tax Estimator</span>
+            <span>Ordering Paused</span>
+          </div>
+        </div>
+        <div class="wap-hero-visual">
+          <div class="wap-emblem-ring">
+            <img src="./assets/wap-avatar.png" alt="World AI Police Officer Emblem" class="wap-hero-avatar" />
+          </div>
+          <div class="wap-hero-chip">Never Trust · Always Verify</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" class="wap-section">
+      <div class="wap-section-head">
+        <div>
+          <h2>T-Shirts</h2>
+          <p>Switch colorways and sizes to preview each shirt, or add to your cart to estimate shipping and state tax.</p>
+        </div>
+        <div class="wap-shipping-tag">Free Standard Shipping at $65+</div>
+      </div>
+      <div id="productGrid" class="wap-product-grid" aria-live="polite"></div>
+    </section>
+
+    <section id="payments" class="wap-section wap-section-alt">
+      <div class="wap-section-head">
+        <div>
+          <h2>Checkout &amp; Payment Status</h2>
+          <p>Checkout is temporarily paused on this GitHub Pages preview while print fulfillment and live Stripe and PayPal keys are connected.</p>
+        </div>
+      </div>
+      <div id="providerStatusGrid" class="wap-provider-grid"></div>
+    </section>
+  </main>
+
+  <footer class="wap-footer">
+    <div class="wap-footer-inner">
+      <div>
+        <strong>World AI Police Swag</strong>
+        <span class="wap-footer-sep">·</span>
+        <span>MIT Open Charter Apparel Preview</span>
+      </div>
+      <div class="wap-footer-links">
+        <a href="https://github.com/donpotts/WorldAIPolice" target="_blank" rel="noopener noreferrer">GitHub Charter</a>
+        <a href="#shop">Back to Top</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart Drawer -->
+  <div id="cartBackdrop" class="wap-backdrop hidden"></div>
+  <aside id="cartDrawer" class="wap-drawer hidden" aria-label="Shopping cart">
+    <div class="wap-drawer-head">
+      <h3>Preview Cart</h3>
+      <button type="button" id="btnCartClose" class="wap-icon-btn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="wap-free-ship">
+      <div id="freeShipText" class="wap-free-ship-text">Add $65.00 more for free standard shipping</div>
+      <div class="wap-progress-track">
+        <div id="freeShipBar" class="wap-progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="wap-drawer-body"></div>
+
+    <div class="wap-drawer-foot">
+      <div class="wap-summary-line">
+        <span>Estimated Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <p class="wap-summary-note">Ordering is currently disabled — open Checkout Preview to estimate shipping and state tax.</p>
+      <button type="button" id="btnProceedCheckout" class="wap-btn wap-btn-primary wap-btn-block" data-testid="proceed-checkout" disabled>
+        Preview Checkout &amp; Tax
+      </button>
+    </div>
+  </aside>
+
+  <!-- Checkout Preview Modal (Ordering Disabled) -->
+  <div id="checkoutModal" class="wap-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="wap-modal-card wap-modal-lg">
+      <div class="wap-modal-head">
+        <div>
+          <div class="wap-paused-pill">Ordering Disabled</div>
+          <h3 id="checkoutTitle">Checkout Preview</h3>
+          <p class="wap-modal-sub">Estimate shipping and US state sales tax. Live payment processing is paused for now.</p>
+        </div>
+        <button type="button" id="btnCheckoutClose" class="wap-icon-btn" aria-label="Close checkout">&times;</button>
+      </div>
+
+      <form id="checkoutForm" class="wap-checkout-grid">
+        <div class="wap-checkout-left">
+          <div class="wap-form-section">
+            <h4>Estimate Tax &amp; Shipping</h4>
+            <div class="wap-field-grid">
+              <label class="wap-field">
+                <span>State</span>
+                <select id="custState" name="state"></select>
+              </label>
+              <label class="wap-field">
+                <span>Postal Code (Optional)</span>
+                <input type="text" id="custZip" name="postalCode" placeholder="80202" />
+              </label>
+            </div>
+          </div>
+
+          <div class="wap-form-section">
+            <h4>Shipping Speed</h4>
+            <div id="shippingOptions" class="wap-radio-stack"></div>
+          </div>
+
+          <div class="wap-form-section">
+            <h4>Payment Method (Coming Soon)</h4>
+            <div class="wap-pay-tabs" role="tablist">
+              <button type="button" class="wap-pay-tab active" data-provider="stripe" role="tab">Stripe Card</button>
+              <button type="button" class="wap-pay-tab" data-provider="paypal" role="tab">PayPal</button>
+            </div>
+            <div id="paymentMethodNote" class="wap-pay-note"></div>
+          </div>
+        </div>
+
+        <div class="wap-checkout-right">
+          <div class="wap-order-box">
+            <h4>Estimated Summary</h4>
+            <div id="checkoutLineItems" class="wap-mini-items"></div>
+            <div class="wap-totals">
+              <div><span>Subtotal</span><span id="coSubtotal">$0.00</span></div>
+              <div><span id="coShipLabel">Standard Shipping</span><span id="coShipping">$0.00</span></div>
+              <div><span id="coTaxLabel">Sales Tax</span><span id="coTax">$0.00</span></div>
+              <div class="wap-grand"><span>Estimated Total</span><span id="coTotal">$0.00</span></div>
+            </div>
+            <div class="wap-disabled-note">
+              Ordering is currently disabled. Check back soon when live checkout opens.
+            </div>
+            <button type="submit" id="btnSubmitOrder" class="wap-btn wap-btn-ghost wap-btn-block wap-btn-lg" data-testid="submit-order" disabled>
+              Ordering Disabled — Coming Soon
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="wapToast" class="wap-toast hidden" role="status"></div>
+
+  <script src="./cbt-config.js"></script>
+  <script src="./coachkit/cbt-loader.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
