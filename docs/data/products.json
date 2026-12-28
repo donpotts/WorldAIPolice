@@ -5,6 +5,13 @@
   "orderingEnabled": false,
   "orderingNotice": "Preview Mode — Ordering is currently disabled while we finalize print fulfillment and payment activation. Prices are subject to change depending on the vendor.",
   "freeShippingThreshold": 65.00,
+  "wagCode": {
+    "enabled": true,
+    "label": "WAG Authentication Code",
+    "upcharge": 5.00,
+    "priceNote": "Est. +$5.00 · TBD",
+    "description": "Imprinted QR authentication tag/label on the item, logged in our verification database to confirm genuine World AI Police gear."
+  },
   "shippingOptions": [
     {
       "id": "standard",
@@ -135,6 +142,265 @@
         { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
+    },
+    {
+      "id": "hat-officer-emblem",
+      "name": "Officer Emblem Cap",
+      "category": "Hats",
+      "price": 28.00,
+      "badge": "Best Seller",
+      "graphic": "hat-emblem",
+      "description": "Structured 6-panel cap featuring the World AI Police Officer emblem embroidered on the front crown and back-arch stitching.",
+      "material": "100% brushed cotton twill · Structured 6-panel",
+      "fit": "Adjustable buckle strap · One size fits most",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["One Size"]
+    },
+    {
+      "id": "hat-on-guard",
+      "name": "On Guard Force Field Cap",
+      "category": "Hats",
+      "price": 30.00,
+      "badge": "On Guard",
+      "graphic": "hat-on-guard",
+      "description": "Super active enforcement cap showcasing the World AI Police Agent on guard inside a charged hexagonal force field.",
+      "material": "100% brushed cotton twill · Structured 6-panel",
+      "fit": "Adjustable snapback · One size fits most",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["One Size"]
+    },
+    {
+      "id": "hat-zero-trust",
+      "name": "Never Trust Dad Hat",
+      "category": "Hats",
+      "price": 27.00,
+      "badge": "New Drop",
+      "graphic": "hat-zero-trust",
+      "description": "Low-profile washed chino dad hat with a crisp embroidered \"Never Trust. Always Verify.\" zero-trust patch.",
+      "material": "100% washed chino cotton · Unstructured 6-panel",
+      "fit": "Curved visor · Adjustable strap · One size fits most",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["One Size"]
+    },
+    {
+      "id": "bag-zero-trust-backpack",
+      "name": "Zero Trust Tech Backpack",
+      "category": "Bags",
+      "price": 68.00,
+      "badge": "Field Ready",
+      "graphic": "bag-zero-trust",
+      "description": "Everyday zero-trust tech pack with padded laptop compartment, front utility zip pocket, and woven World AI Police crest.",
+      "material": "Water-resistant 1680D ballistic nylon",
+      "fit": "Padded 16\" laptop sleeve · Ergonomic straps",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" }
+      ],
+      "sizes": ["20L"]
+    },
+    {
+      "id": "bag-on-guard-sling",
+      "name": "On Guard Tactical Sling",
+      "category": "Bags",
+      "price": 44.00,
+      "badge": "On Guard",
+      "graphic": "bag-on-guard",
+      "description": "Compact crossbody carry pack emblazoned with the On Guard Force Field Agent emblem for conferences and daily transit.",
+      "material": "Ripstop ballistic nylon · YKK zippers",
+      "fit": "Quick-release crossbody strap · Compact 8L",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" }
+      ],
+      "sizes": ["8L"]
+    },
+    {
+      "id": "tote-enforcement-canvas",
+      "name": "Enforcement Canvas Tote",
+      "category": "Totes",
+      "price": 24.00,
+      "badge": "Best Seller",
+      "graphic": "tote-emblem",
+      "description": "Heavy-duty canvas carryall printed with the official World AI Police enforcement emblem on front and wordmark on back.",
+      "material": "12 oz heavy organic cotton canvas",
+      "fit": "Reinforced web handles · 4\" bottom gusset",
+      "colors": [
+        { "id": "natural-canvas", "label": "Natural Canvas", "hex": "#EFE7D6", "stroke": "#C7BCA6", "light": true },
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["15\" × 16\""]
+    },
+    {
+      "id": "tote-lease-revoked",
+      "name": "Lease Revoked Field Tote",
+      "category": "Totes",
+      "price": 26.00,
+      "badge": "Limited Drop",
+      "graphic": "tote-lease-revoked",
+      "description": "Statement conference tote carrying the bold red \"LEASE REVOKED · $0.00 MOVED\" incident seal.",
+      "material": "12 oz heavy organic cotton canvas",
+      "fit": "Reinforced web handles · 4\" bottom gusset",
+      "colors": [
+        { "id": "natural-canvas", "label": "Natural Canvas", "hex": "#EFE7D6", "stroke": "#C7BCA6", "light": true },
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["15\" × 16\""]
+    },
+    {
+      "id": "sticker-officer-badge",
+      "name": "Officer Badge Die-Cut Sticker",
+      "category": "Stickers",
+      "price": 5.00,
+      "badge": "Weatherproof",
+      "graphic": "sticker-badge",
+      "description": "Die-cut vinyl sticker of the World AI Police Officer emblem with a crisp white kiss-cut border.",
+      "material": "Thick UV-coated die-cut vinyl",
+      "fit": "Waterproof · Dishwasher & laptop safe",
+      "colors": [
+        { "id": "matte-vinyl", "label": "Matte Vinyl", "hex": "#111827", "stroke": "#334155" },
+        { "id": "holographic", "label": "Holographic", "hex": "#1E293B", "stroke": "#38BDF8" },
+        { "id": "tactical-navy", "label": "Deep Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["3\" × 3\"", "4\" × 4\""]
+    },
+    {
+      "id": "sticker-on-guard",
+      "name": "On Guard Force Field Vinyl",
+      "category": "Stickers",
+      "price": 6.00,
+      "badge": "On Guard",
+      "graphic": "sticker-on-guard",
+      "description": "Hexagonal die-cut vinyl featuring the Agent on guard inside a glowing zero-trust force field.",
+      "material": "Thick UV-coated die-cut vinyl",
+      "fit": "Hexagonal cut · Scratch & UV resistant",
+      "colors": [
+        { "id": "matte-vinyl", "label": "Matte Vinyl", "hex": "#111827", "stroke": "#334155" },
+        { "id": "holographic", "label": "Holographic", "hex": "#1E293B", "stroke": "#38BDF8" },
+        { "id": "tactical-navy", "label": "Deep Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["3\" × 3\"", "4\" × 4\""]
+    },
+    {
+      "id": "sticker-enforcement-pack",
+      "name": "Enforcement 4-Sticker Pack",
+      "category": "Stickers",
+      "price": 14.00,
+      "badge": "Bundle Deal",
+      "graphic": "sticker-pack",
+      "description": "Complete 4-piece vinyl pack: Officer Badge, On Guard Force Field, Lease Revoked Seal, and Never Trust Shield.",
+      "material": "Thick UV-coated die-cut vinyl set",
+      "fit": "4 die-cut designs · Laptop & bottle ready",
+      "colors": [
+        { "id": "matte-vinyl", "label": "Matte Vinyl", "hex": "#111827", "stroke": "#334155" },
+        { "id": "holographic", "label": "Holographic", "hex": "#1E293B", "stroke": "#38BDF8" },
+        { "id": "tactical-navy", "label": "Deep Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["4-Pack (3\")"]
+    },
+    {
+      "id": "print-desk-plaque",
+      "name": "Officer Shield Desk Plaque",
+      "category": "3D Prints",
+      "price": 18.00,
+      "badge": "Single Filament",
+      "graphic": "print-plaque",
+      "stlFile": "officer-shield-desk-plaque.stl",
+      "description": "Monochrome 3D-printed angled desk nameplate with raised relief shield crest, WORLD AI POLICE lettering, and ON GUARD subtitle.",
+      "material": "Matte PLA+ · 0.16 mm layer height",
+      "fit": "One-color embossed relief · Desk stand",
+      "colors": [
+        { "id": "matte-black-pla", "label": "Matte Black PLA", "hex": "#1E242E", "stroke": "#384252" },
+        { "id": "tactical-navy-pla", "label": "Tactical Navy PLA", "hex": "#1B365D", "stroke": "#2E5288" },
+        { "id": "cyber-cyan-pla", "label": "Cyber Cyan PLA", "hex": "#0E7490", "stroke": "#22D3EE" },
+        { "id": "patrol-green-pla", "label": "Patrol Green PLA", "hex": "#1F4E42", "stroke": "#347A68" },
+        { "id": "signal-crimson-pla", "label": "Signal Crimson PLA", "hex": "#7F1D2D", "stroke": "#B43449" },
+        { "id": "silk-gold-pla", "label": "Silk Gold PLA", "hex": "#B47B1B", "stroke": "#EAB308", "light": true },
+        { "id": "arctic-white-pla", "label": "Arctic White PLA", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["5\" × 3.5\"", "7\" × 5\""]
+    },
+    {
+      "id": "print-hex-coasters",
+      "name": "Force Field Hex Coaster Set",
+      "category": "3D Prints",
+      "price": 22.00,
+      "badge": "Set of 4",
+      "graphic": "print-coaster",
+      "stlFile": "force-field-hex-coaster.stl",
+      "description": "Stackable hexagonal desk coasters with recessed concentric force-field channels and embossed rim, printed in one solid filament color.",
+      "material": "Heat-resistant PETG · 0.20 mm layer height",
+      "fit": "4 recessed hex coasters + caddy",
+      "colors": [
+        { "id": "matte-black-pla", "label": "Matte Black PLA", "hex": "#1E242E", "stroke": "#384252" },
+        { "id": "tactical-navy-pla", "label": "Tactical Navy PLA", "hex": "#1B365D", "stroke": "#2E5288" },
+        { "id": "cyber-cyan-pla", "label": "Cyber Cyan PLA", "hex": "#0E7490", "stroke": "#22D3EE" },
+        { "id": "patrol-green-pla", "label": "Patrol Green PLA", "hex": "#1F4E42", "stroke": "#347A68" },
+        { "id": "signal-crimson-pla", "label": "Signal Crimson PLA", "hex": "#7F1D2D", "stroke": "#B43449" },
+        { "id": "silk-gold-pla", "label": "Silk Gold PLA", "hex": "#B47B1B", "stroke": "#EAB308", "light": true },
+        { "id": "arctic-white-pla", "label": "Arctic White PLA", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["4-Pack (4\")"]
+    },
+    {
+      "id": "print-keychain",
+      "name": "Zero Trust Emblem Keychain",
+      "category": "3D Prints",
+      "price": 9.00,
+      "badge": "Pocket Gear",
+      "graphic": "print-keychain",
+      "stlFile": "zero-trust-emblem-keychain.stl",
+      "description": "Compact single-color 3D-printed shield key tag with raised bevel border, embossed WAP crest, and ON GUARD relief text.",
+      "material": "Tough PETG · Solid perimeter",
+      "fit": "One-color relief · Stainless split ring",
+      "colors": [
+        { "id": "matte-black-pla", "label": "Matte Black PLA", "hex": "#1E242E", "stroke": "#384252" },
+        { "id": "tactical-navy-pla", "label": "Tactical Navy PLA", "hex": "#1B365D", "stroke": "#2E5288" },
+        { "id": "cyber-cyan-pla", "label": "Cyber Cyan PLA", "hex": "#0E7490", "stroke": "#22D3EE" },
+        { "id": "patrol-green-pla", "label": "Patrol Green PLA", "hex": "#1F4E42", "stroke": "#347A68" },
+        { "id": "signal-crimson-pla", "label": "Signal Crimson PLA", "hex": "#7F1D2D", "stroke": "#B43449" },
+        { "id": "silk-gold-pla", "label": "Silk Gold PLA", "hex": "#B47B1B", "stroke": "#EAB308", "light": true },
+        { "id": "arctic-white-pla", "label": "Arctic White PLA", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["2.5\" × 1.5\""]
     }
   ],
   "customBuilder": {

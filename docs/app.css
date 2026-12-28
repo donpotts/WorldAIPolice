@@ -578,3 +578,38 @@ html[data-theme="light"] .wap-toast {
   .wap-section-head h2 { font-size: 24px; }
   .wap-footer-inner { flex-direction: column; align-items: flex-start; }
 }
+
+/* WAG Authentication Code option */
+.wap-wag-toggle {
+  display: flex; align-items: flex-start; gap: 9px;
+  padding: 9px 11px; border-radius: 10px;
+  border: 1px solid var(--border); background: rgba(14, 165, 233, 0.06);
+  cursor: pointer; transition: border-color 0.14s, background 0.14s;
+}
+.wap-wag-toggle:hover { border-color: rgba(56, 189, 248, 0.55); }
+.wap-wag-toggle.active {
+  border-color: var(--cyan); background: rgba(14, 165, 233, 0.14);
+}
+.wap-wag-toggle input[type="checkbox"] {
+  margin-top: 2px; width: 16px; height: 16px; accent-color: var(--cyan); flex-shrink: 0; cursor: pointer;
+}
+.wap-wag-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.wap-wag-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+}
+.wap-wag-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.wap-wag-price {
+  padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #fcd34d;
+}
+.wap-wag-desc { font-size: 11px; color: var(--muted); line-height: 1.35; }
+.wap-wag-pill {
+  display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.03em;
+  background: var(--cyan-soft); border: 1px solid rgba(14, 165, 233, 0.4); color: #7dd3fc;
+}
+
+html[data-theme="light"] .wap-wag-toggle { background: #f0f9ff; border-color: #cbd5e1; }
+html[data-theme="light"] .wap-wag-toggle.active { background: #e0f2fe; border-color: var(--cyan); }
+html[data-theme="light"] .wap-wag-price { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+html[data-theme="light"] .wap-wag-pill { background: var(--cyan-soft); border-color: rgba(2, 132, 199, 0.4); color: #0369a1; }
