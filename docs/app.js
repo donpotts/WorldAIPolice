@@ -47,65 +47,92 @@
     toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
   }
 
-  function teeGraphicSvg(graphic) {
+  function teeGraphicSvg(graphic, color) {
+    const isLight = Boolean(color?.light);
+    const ink = isLight ? '#0f172a' : '#f8fafc';
+    const subInk = isLight ? '#1e293b' : '#e2e8f0';
+    const cyan = isLight ? '#0369a1' : '#38bdf8';
+    const muted = isLight ? '#475569' : '#94a3b8';
+
     if (graphic === 'avatar-badge') {
       return `
-        <image href="./assets/wap-avatar.png" x="108" y="88" width="84" height="84" clip-path="inset(0 round 16px)" />
-        <text x="150" y="192" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="800" letter-spacing="1.6">WORLD AI POLICE</text>
-        <text x="150" y="206" text-anchor="middle" fill="#38bdf8" font-size="8.5" font-weight="700" letter-spacing="1.4">ENFORCEMENT DIVISION</text>
+        <image href="./assets/wap-avatar.png" x="117" y="76" width="86" height="86" clip-path="inset(0 round 16px)" />
+        <text x="160" y="182" text-anchor="middle" fill="${subInk}" font-size="11.5" font-weight="800" letter-spacing="1.2">WORLD AI POLICE</text>
+        <text x="160" y="196" text-anchor="middle" fill="${cyan}" font-size="7.6" font-weight="700" letter-spacing="1.0">ENFORCEMENT DIVISION</text>
       `;
     }
     if (graphic === 'zero-trust') {
       return `
-        <rect x="92" y="92" width="116" height="96" rx="10" fill="rgba(14,165,233,0.12)" stroke="#38bdf8" stroke-width="2" />
-        <text x="150" y="122" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="900" letter-spacing="0.8">NEVER</text>
-        <text x="150" y="140" text-anchor="middle" fill="#f8fafc" font-size="15" font-weight="900" letter-spacing="0.8">TRUST.</text>
-        <text x="150" y="160" text-anchor="middle" fill="#38bdf8" font-size="11.5" font-weight="800" letter-spacing="1">ALWAYS VERIFY</text>
-        <line x1="112" y1="172" x2="188" y2="172" stroke="#f59e0b" stroke-width="2" />
+        <rect x="96" y="84" width="128" height="106" rx="11" fill="rgba(14,165,233,0.12)" stroke="${cyan}" stroke-width="2.2" />
+        <text x="160" y="118" text-anchor="middle" fill="${ink}" font-size="16" font-weight="900" letter-spacing="0.8">NEVER</text>
+        <text x="160" y="138" text-anchor="middle" fill="${ink}" font-size="16" font-weight="900" letter-spacing="0.8">TRUST.</text>
+        <text x="160" y="160" text-anchor="middle" fill="${cyan}" font-size="10.5" font-weight="800" letter-spacing="0.9">ALWAYS VERIFY</text>
+        <line x1="118" y1="173" x2="202" y2="173" stroke="#f59e0b" stroke-width="2.2" />
       `;
     }
     if (graphic === 'lease-revoked') {
       return `
-        <rect x="88" y="82" width="124" height="128" rx="8" fill="rgba(15,23,42,0.72)" stroke="#334155" stroke-width="1" />
-        <path d="M88 94 V82 H100 M200 82 H212 V94 M212 198 V210 H200 M100 210 H88 V198" fill="none" stroke="#38bdf8" stroke-width="2" />
-        <path d="M106 94 L112 96.5 V101 C112 104.5 109.5 107 106 108.2 C102.5 107 100 104.5 100 101 V96.5 Z" fill="#f59e0b" />
-        <circle cx="106" cy="100.5" r="1.8" fill="#0f172a" />
-        <text x="116" y="103.5" fill="#cbd5e1" font-size="6.8" font-weight="800" letter-spacing="0.9">INCIDENT SEAL · WAP</text>
-        <line x1="98" y1="112" x2="202" y2="112" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
-        <g transform="rotate(-6 150 148)">
-          <rect x="92" y="121" width="116" height="54" rx="6" fill="rgba(127,29,29,0.52)" stroke="#ef4444" stroke-width="3" />
-          <rect x="96" y="125" width="108" height="46" rx="3.5" fill="none" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 2" opacity="0.88" />
-          <text x="150" y="143" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" letter-spacing="2.2">LEASE</text>
-          <text x="150" y="159" text-anchor="middle" fill="#f87171" font-size="13.5" font-weight="900" letter-spacing="1.8">REVOKED</text>
-          <text x="150" y="168.5" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, Consolas, monospace" font-size="5.8" font-weight="700" letter-spacing="0.7">LEASE-8841 · #41 → #42</text>
+        <rect x="94" y="76" width="132" height="134" rx="8" fill="rgba(15,23,42,0.88)" stroke="#334155" stroke-width="1" />
+        <path d="M94 88 V76 H106 M214 76 H226 V88 M226 198 V210 H214 M106 210 H94 V198" fill="none" stroke="#38bdf8" stroke-width="2" />
+        <path d="M114 88.5 L120 91 V95.5 C120 99 117.5 101.5 114 102.7 C110.5 101.5 108 99 108 95.5 V91 Z" fill="#f59e0b" />
+        <circle cx="114" cy="95" r="1.8" fill="#0f172a" />
+        <text x="125" y="98.2" fill="#cbd5e1" font-size="6.8" font-weight="800" letter-spacing="0.8">INCIDENT SEAL · WAP</text>
+        <line x1="104" y1="108" x2="216" y2="108" stroke="rgba(148,163,184,0.28)" stroke-width="1" />
+        <g transform="rotate(-5 160 146)">
+          <rect x="102" y="118" width="116" height="56" rx="6" fill="rgba(127,29,29,0.56)" stroke="#ef4444" stroke-width="3" />
+          <rect x="106" y="122" width="108" height="48" rx="3.5" fill="none" stroke="#fca5a5" stroke-width="1" stroke-dasharray="3 2" opacity="0.88" />
+          <text x="160" y="140" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="900" letter-spacing="2.2">LEASE</text>
+          <text x="160" y="156.5" text-anchor="middle" fill="#f87171" font-size="13.5" font-weight="900" letter-spacing="1.6">REVOKED</text>
+          <text x="160" y="166.5" text-anchor="middle" fill="#fecaca" font-family="ui-monospace, Consolas, monospace" font-size="5.6" font-weight="700" letter-spacing="0.6">LEASE-8841 · #41 → #42</text>
         </g>
-        <rect x="97" y="185" width="106" height="17" rx="8.5" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1" />
-        <circle cx="107" cy="193.5" r="2.8" fill="#10b981" />
-        <text x="154" y="196.2" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" letter-spacing="0.5">$0.00 MOVED · 0 CALLS</text>
+        <rect x="105" y="185" width="110" height="17" rx="8.5" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1" />
+        <circle cx="115" cy="193.5" r="2.8" fill="#10b981" />
+        <text x="164" y="196.2" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" letter-spacing="0.4">$0.00 MOVED · 0 CALLS</text>
       `;
     }
     return `
-      <rect x="98" y="88" width="104" height="22" rx="5" fill="rgba(14,165,233,0.2)" stroke="#38bdf8" stroke-width="1.5" />
-      <text x="150" y="103" text-anchor="middle" fill="#e0f2fe" font-size="8.5" font-weight="800" letter-spacing="1">POLICY GATE</text>
-      <line x1="150" y1="110" x2="150" y2="122" stroke="#f59e0b" stroke-width="2" />
-      <rect x="98" y="122" width="104" height="22" rx="5" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.5" />
-      <text x="150" y="137" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="800" letter-spacing="1">LEASE CHECK</text>
-      <line x1="150" y1="144" x2="150" y2="156" stroke="#f59e0b" stroke-width="2" />
-      <rect x="98" y="156" width="104" height="22" rx="5" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="1.5" />
-      <text x="150" y="171" text-anchor="middle" fill="#d1fae5" font-size="8.5" font-weight="800" letter-spacing="1">DIGEST APPROVAL</text>
-      <line x1="150" y1="178" x2="150" y2="190" stroke="#f59e0b" stroke-width="2" />
-      <text x="150" y="203" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="1.4">AUDIT &amp; REPLAY LEDGER</text>
+      <rect x="102" y="82" width="116" height="24" rx="5" fill="${isLight ? 'rgba(3,105,161,0.12)' : 'rgba(14,165,233,0.2)'}" stroke="${cyan}" stroke-width="1.6" />
+      <text x="160" y="97.5" text-anchor="middle" fill="${ink}" font-size="8.6" font-weight="800" letter-spacing="1">POLICY GATE</text>
+      <line x1="160" y1="106" x2="160" y2="119" stroke="#f59e0b" stroke-width="2" />
+      <rect x="102" y="119" width="116" height="24" rx="5" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="1.6" />
+      <text x="160" y="134.5" text-anchor="middle" fill="${isLight ? '#78350f' : '#fef3c7'}" font-size="8.6" font-weight="800" letter-spacing="1">LEASE CHECK</text>
+      <line x1="160" y1="143" x2="160" y2="156" stroke="#f59e0b" stroke-width="2" />
+      <rect x="102" y="156" width="116" height="24" rx="5" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="1.6" />
+      <text x="160" y="171.5" text-anchor="middle" fill="${isLight ? '#065f46' : '#d1fae5'}" font-size="8.4" font-weight="800" letter-spacing="0.9">DIGEST APPROVAL</text>
+      <line x1="160" y1="180" x2="160" y2="194" stroke="#f59e0b" stroke-width="2" />
+      <text x="160" y="207" text-anchor="middle" fill="${muted}" font-size="7.6" font-weight="700" letter-spacing="1.1">AUDIT &amp; REPLAY LEDGER</text>
     `;
   }
 
-  function renderTeeSvg(product, color) {
+  function renderBackLogoSvg(color) {
+    const isLight = Boolean(color?.light);
+    const ink = isLight ? '#0f172a' : '#f8fafc';
+    const cyan = isLight ? '#0369a1' : '#38bdf8';
+    const muted = isLight ? '#475569' : '#94a3b8';
     return `
-      <svg class="wap-tee-svg" viewBox="0 0 300 265" role="img" aria-label="${esc(product.name)} in ${esc(color.label)}">
-        <path d="M96 24 L120 18 Q150 42 180 18 L204 24 L276 74 L244 124 L216 106 L216 246 L84 246 L84 106 L56 124 L24 74 Z"
+      <image href="./assets/wap-avatar.png" x="121" y="62" width="78" height="78" clip-path="inset(0 round 16px)" />
+      <text x="160" y="162" text-anchor="middle" fill="${ink}" font-size="11.5" font-weight="900" letter-spacing="1.2">WORLD AI POLICE</text>
+      <line x1="116" y1="171" x2="204" y2="171" stroke="#f59e0b" stroke-width="2" />
+      <text x="160" y="186" text-anchor="middle" fill="${cyan}" font-size="7.4" font-weight="800" letter-spacing="0.8">ZERO-TRUST ENFORCEMENT</text>
+      <text x="160" y="200" text-anchor="middle" fill="${muted}" font-size="6.2" font-weight="700" letter-spacing="0.7">NEVER TRUST · ALWAYS VERIFY</text>
+    `;
+  }
+
+  function renderTeeSvg(product, color, side = 'front') {
+    const isBack = side === 'back';
+    const isLight = Boolean(color?.light);
+    const collarStroke = isLight ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.18)';
+    const hemStroke = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.12)';
+    const neckCurve = isBack ? 'M126 18 Q160 28 194 18' : 'M126 18 Q160 48 194 18';
+    const sideLabel = isBack ? 'Back' : 'Front';
+    return `
+      <svg class="wap-tee-svg" viewBox="0 0 320 280" role="img" aria-label="${esc(product.name)} ${sideLabel} view in ${esc(color.label)}">
+        <path d="M90 24 L126 18 Q160 ${isBack ? '26' : '42'} 194 18 L230 24 L306 72 L276 126 L246 110 L246 262 L74 262 L74 110 L44 126 L14 72 Z"
               fill="${esc(color.hex)}" stroke="${esc(color.stroke)}" stroke-width="3" stroke-linejoin="round" />
-        <path d="M120 18 Q150 50 180 18" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="4" />
-        <line x1="86" y1="238" x2="214" y2="238" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" stroke-dasharray="4 3" />
-        ${teeGraphicSvg(product.graphic)}
+        <path d="${neckCurve}" fill="none" stroke="${collarStroke}" stroke-width="4" />
+        ${isBack ? `<line x1="145" y1="31" x2="175" y2="31" stroke="${collarStroke}" stroke-width="2" />` : ''}
+        <line x1="76" y1="254" x2="244" y2="254" stroke="${hemStroke}" stroke-width="1.5" stroke-dasharray="4 3" />
+        ${isBack ? renderBackLogoSvg(color) : teeGraphicSvg(product.graphic, color)}
       </svg>
     `;
   }
@@ -114,7 +141,8 @@
     if (!state.selections[product.id]) {
       state.selections[product.id] = {
         colorId: product.colors[0].id,
-        size: product.sizes.includes('L') ? 'L' : product.sizes[0]
+        size: product.sizes.includes('L') ? 'L' : product.sizes[0],
+        side: 'front'
       };
     }
     return state.selections[product.id];
@@ -170,7 +198,15 @@
         <article class="wap-card" data-product-id="${esc(product.id)}">
           <div class="wap-mockup-wrap">
             ${product.badge ? `<span class="wap-card-badge">${esc(product.badge)}</span>` : ''}
-            ${renderTeeSvg(product, color)}
+            <div class="wap-side-toggle" role="group" aria-label="Shirt view">
+              <button type="button" class="wap-side-btn ${sel.side !== 'back' ? 'active' : ''}"
+                      data-action="side" data-product="${esc(product.id)}" data-side="front"
+                      data-testid="side-front-${esc(product.id)}">Front</button>
+              <button type="button" class="wap-side-btn ${sel.side === 'back' ? 'active' : ''}"
+                      data-action="side" data-product="${esc(product.id)}" data-side="back"
+                      data-testid="side-back-${esc(product.id)}">Back</button>
+            </div>
+            ${renderTeeSvg(product, color, sel.side)}
           </div>
           <div class="wap-card-body">
             <div class="wap-card-top">
@@ -393,6 +429,9 @@
 
       if (btn.dataset.action === 'color') {
         sel.colorId = btn.dataset.color;
+        renderProducts();
+      } else if (btn.dataset.action === 'side') {
+        sel.side = btn.dataset.side === 'back' ? 'back' : 'front';
         renderProducts();
       } else if (btn.dataset.action === 'size') {
         sel.size = btn.dataset.size;

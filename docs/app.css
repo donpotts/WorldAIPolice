@@ -150,7 +150,7 @@ button, input, select { font: inherit; }
 
 .wap-mockup-wrap {
   position: relative; background: linear-gradient(180deg, #0c1426 0%, #09101f 100%);
-  padding: 18px 16px 12px; display: flex; align-items: center; justify-content: center;
+  padding: 44px 8px 10px; display: flex; align-items: center; justify-content: center;
   border-bottom: 1px solid var(--border);
 }
 .wap-card-badge {
@@ -158,7 +158,19 @@ button, input, select { font: inherit; }
   padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
   background: rgba(15, 23, 42, 0.9); border: 1px solid rgba(245, 158, 11, 0.5); color: #fcd34d;
 }
-.wap-tee-svg { width: 100%; max-width: 260px; height: auto; display: block; }
+.wap-side-toggle {
+  position: absolute; top: 10px; right: 12px;
+  display: inline-flex; padding: 2px; border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border);
+}
+.wap-side-btn {
+  padding: 3px 9px; border-radius: 999px; border: 0; background: transparent;
+  color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.wap-side-btn:hover { color: #e2e8f0; }
+.wap-side-btn.active { background: var(--cyan); color: #041320; }
+.wap-tee-svg { width: 100%; max-width: 300px; height: auto; display: block; }
 
 .wap-card-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
 .wap-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -169,7 +181,7 @@ button, input, select { font: inherit; }
 
 .wap-control-row { display: flex; flex-direction: column; gap: 6px; }
 .wap-control-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
-.wap-swatches { display: flex; gap: 8px; }
+.wap-swatches { display: flex; gap: 7px; flex-wrap: wrap; }
 .wap-swatch {
   width: 26px; height: 26px; border-radius: 999px; border: 2px solid var(--border);
   cursor: pointer; padding: 0; transition: transform 0.12s, border-color 0.12s;

@@ -3,7 +3,7 @@
   "tagline": "Zero-Trust Enforcement Apparel",
   "currency": "USD",
   "orderingEnabled": false,
-  "orderingNotice": "Preview Mode — Ordering is currently disabled while we finalize print fulfillment and payment activation.",
+  "orderingNotice": "Preview Mode — Ordering is currently disabled while we finalize print fulfillment and payment activation. Prices are subject to change depending on the vendor.",
   "freeShippingThreshold": 65.00,
   "shippingOptions": [
     {
@@ -44,7 +44,11 @@
       "colors": [
         { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
         { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
-        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" }
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
     },
@@ -61,7 +65,11 @@
       "colors": [
         { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
         { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
-        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" }
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
     },
@@ -78,7 +86,11 @@
       "colors": [
         { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
         { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
-        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" }
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
     },
@@ -95,7 +107,11 @@
       "colors": [
         { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
         { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
-        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" }
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
     }
