@@ -114,6 +114,45 @@
         { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
       ],
       "sizes": ["S", "M", "L", "XL", "2XL"]
+    },
+    {
+      "id": "tee-force-field-agent",
+      "name": "Force Field Agent Tee",
+      "category": "T-Shirts",
+      "price": 35.00,
+      "badge": "On Guard",
+      "graphic": "force-field-agent",
+      "description": "World AI Police Agent on guard inside a charged hexagonal energy force field in super active enforcement mode.",
+      "material": "100% ring-spun cotton · 6.1 oz heavyweight",
+      "fit": "Unisex relaxed fit · Pre-shrunk",
+      "colors": [
+        { "id": "midnight-black", "label": "Midnight Black", "hex": "#111827", "stroke": "#334155" },
+        { "id": "tactical-navy", "label": "Tactical Navy", "hex": "#0F294A", "stroke": "#1E3A8A" },
+        { "id": "slate-heather", "label": "Slate Heather", "hex": "#334155", "stroke": "#475569" },
+        { "id": "stealth-charcoal", "label": "Stealth Charcoal", "hex": "#1F2937", "stroke": "#374151" },
+        { "id": "patrol-forest", "label": "Patrol Forest", "hex": "#14332B", "stroke": "#1F4E42" },
+        { "id": "signal-crimson", "label": "Signal Crimson", "hex": "#5B1420", "stroke": "#881337" },
+        { "id": "arctic-white", "label": "Arctic White", "hex": "#E5E7EB", "stroke": "#CBD5E1", "light": true }
+      ],
+      "sizes": ["S", "M", "L", "XL", "2XL"]
     }
-  ]
+  ],
+  "customBuilder": {
+    "productId": "tee-custom",
+    "name": "Custom World AI Police Tee",
+    "blankPrice": 24.00,
+    "singleSidePrice": 29.00,
+    "doubleSidePrice": 34.00,
+    "defaultFrontGraphic": "lease-revoked",
+    "defaultBackGraphic": "back-emblem",
+    "graphics": [
+      { "id": "avatar-badge", "label": "Officer Badge" },
+      { "id": "zero-trust", "label": "Zero Trust" },
+      { "id": "lease-revoked", "label": "Lease Revoked" },
+      { "id": "pipeline", "label": "Enforcement Pipeline" },
+      { "id": "back-emblem", "label": "World AI Police Emblem" },
+      { "id": "force-field-agent", "label": "Force Field Agent (On Guard)" },
+      { "id": "none", "label": "None (Blank)" }
+    ]
+  }
 }

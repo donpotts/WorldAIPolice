@@ -375,3 +375,48 @@ button, input, select { font: inherit; }
   .wap-hero-inner, .wap-checkout-grid { grid-template-columns: 1fr; }
   .wap-hero { padding: 40px 20px; }
 }
+
+/* Custom Tee Builder */
+.wap-builder-grid {
+  display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px; align-items: start;
+}
+.wap-builder-preview {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.wap-builder-stage {
+  position: relative;
+  background: linear-gradient(180deg, #0c1426 0%, #09101f 100%);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 40px 10px 14px; display: flex; align-items: center; justify-content: center;
+}
+.wap-stage-label {
+  position: absolute; top: 12px; left: 14px;
+  padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  background: rgba(15, 23, 42, 0.92); border: 1px solid var(--border); color: #7dd3fc;
+}
+.wap-builder-controls {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 20px; display: flex; flex-direction: column; gap: 16px;
+}
+.wap-graphic-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px;
+}
+.wap-graphic-btn {
+  padding: 8px 10px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface-2); color: #e2e8f0; font-size: 12.5px; font-weight: 600;
+  text-align: left; cursor: pointer; transition: background 0.14s, border-color 0.14s, color 0.14s;
+}
+.wap-graphic-btn:hover { border-color: #3b5380; color: #fff; }
+.wap-graphic-btn.active { background: var(--cyan); color: #041320; border-color: var(--cyan); font-weight: 800; }
+.wap-builder-summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding-top: 10px; border-top: 1px solid var(--border); font-size: 14px;
+}
+.wap-builder-summary strong { font-size: 20px; color: #7dd3fc; }
+@media (max-width: 980px) {
+  .wap-builder-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .wap-builder-preview { grid-template-columns: 1fr; }
+}

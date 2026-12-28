@@ -4,6 +4,12 @@
     catalog: null,
     cart: loadCart(),
     selections: {},
+    custom: {
+      frontGraphic: 'lease-revoked',
+      backGraphic: 'back-emblem',
+      colorId: 'midnight-black',
+      size: 'L'
+    },
     selectedShipping: 'standard',
     selectedProvider: 'stripe'
   };
@@ -54,6 +60,8 @@
     const cyan = isLight ? '#0369a1' : '#38bdf8';
     const muted = isLight ? '#475569' : '#94a3b8';
 
+    if (graphic === 'none') return '';
+    if (graphic === 'back-emblem') return renderBackLogoSvg(color);
     if (graphic === 'avatar-badge') {
       return `
         <image href="./assets/wap-avatar.png" x="117" y="76" width="86" height="86" clip-path="inset(0 round 16px)" />
@@ -90,6 +98,47 @@
         <text x="164" y="196.2" text-anchor="middle" fill="#a7f3d0" font-family="ui-monospace, Consolas, monospace" font-size="6.4" font-weight="800" letter-spacing="0.4">$0.00 MOVED · 0 CALLS</text>
       `;
     }
+    if (graphic === 'force-field-agent') {
+      const amber = isLight ? '#b45309' : '#f59e0b';
+      const emerald = isLight ? '#047857' : '#10b981';
+      const pillBg = isLight ? 'rgba(4,120,87,0.14)' : 'rgba(16,185,129,0.20)';
+      const pillText = isLight ? '#065f46' : '#a7f3d0';
+      const haloFill = isLight ? 'rgba(3,105,161,0.10)' : 'rgba(56,189,248,0.14)';
+      const innerFill = isLight ? 'rgba(3,105,161,0.16)' : 'rgba(14,165,233,0.22)';
+      return `
+        <line x1="100" y1="71" x2="109" y2="71" stroke="${amber}" stroke-width="1.8" stroke-linecap="round" />
+        <circle cx="114" cy="71" r="2.0" fill="${cyan}" />
+        <text x="160" y="75" text-anchor="middle" fill="${ink}" font-size="11.5" font-weight="900" letter-spacing="1.8">ON GUARD</text>
+        <circle cx="206" cy="71" r="2.0" fill="${cyan}" />
+        <line x1="211" y1="71" x2="220" y2="71" stroke="${amber}" stroke-width="1.8" stroke-linecap="round" />
+
+        <circle cx="160" cy="133" r="48" fill="${haloFill}" stroke="${cyan}" stroke-width="1.4" stroke-dasharray="7 4" />
+        <circle cx="160" cy="133" r="41" fill="${innerFill}" stroke="${cyan}" stroke-width="0.9" opacity="0.72" />
+
+        <path d="M111 117 Q105 133 111 149" fill="none" stroke="${cyan}" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+        <path d="M107 111 Q101 133 107 155" fill="none" stroke="${amber}" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+        <path d="M209 117 Q215 133 209 149" fill="none" stroke="${cyan}" stroke-width="1.8" stroke-linecap="round" opacity="0.9" />
+        <path d="M213 111 Q219 133 213 155" fill="none" stroke="${amber}" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+
+        <polygon points="160,89 198,111 198,155 160,177 122,155 122,111" fill="none" stroke="${cyan}" stroke-width="2.2" stroke-linejoin="round" />
+        <polygon points="160,95 193,114 193,152 160,171 127,152 127,114" fill="none" stroke="${amber}" stroke-width="1.2" stroke-dasharray="4 3" stroke-linejoin="round" />
+
+        <circle cx="160" cy="89" r="2.8" fill="${cyan}" />
+        <circle cx="198" cy="111" r="2.8" fill="${amber}" />
+        <circle cx="198" cy="155" r="2.8" fill="${cyan}" />
+        <circle cx="160" cy="177" r="2.8" fill="${amber}" />
+        <circle cx="122" cy="155" r="2.8" fill="${cyan}" />
+        <circle cx="122" cy="111" r="2.8" fill="${amber}" />
+
+        <rect x="130" y="103" width="60" height="60" rx="15" fill="none" stroke="${cyan}" stroke-width="1.8" />
+        <image href="./assets/wap-avatar.png" x="131" y="104" width="58" height="58" clip-path="inset(0 round 14px)" />
+
+        <text x="160" y="194" text-anchor="middle" fill="${subInk}" font-size="10.5" font-weight="900" letter-spacing="1.2">WORLD AI POLICE</text>
+        <rect x="102" y="201" width="116" height="16" rx="8" fill="${pillBg}" stroke="${emerald}" stroke-width="1.1" />
+        <circle cx="111" cy="209" r="2.6" fill="${emerald}" />
+        <text x="164" y="211.2" text-anchor="middle" fill="${pillText}" font-family="ui-monospace, Consolas, monospace" font-size="6.0" font-weight="800" letter-spacing="0.4">SUPER ACTIVE · SHIELD ON</text>
+      `;
+    }
     return `
       <rect x="102" y="82" width="116" height="24" rx="5" fill="${isLight ? 'rgba(3,105,161,0.12)' : 'rgba(14,165,233,0.2)'}" stroke="${cyan}" stroke-width="1.6" />
       <text x="160" y="97.5" text-anchor="middle" fill="${ink}" font-size="8.6" font-weight="800" letter-spacing="1">POLICY GATE</text>
@@ -118,13 +167,14 @@
     `;
   }
 
-  function renderTeeSvg(product, color, side = 'front') {
+  function renderTeeSvg(product, color, side = 'front', graphicOverride = null) {
     const isBack = side === 'back';
     const isLight = Boolean(color?.light);
     const collarStroke = isLight ? 'rgba(15,23,42,0.22)' : 'rgba(255,255,255,0.18)';
     const hemStroke = isLight ? 'rgba(15,23,42,0.16)' : 'rgba(255,255,255,0.12)';
     const neckCurve = isBack ? 'M126 18 Q160 28 194 18' : 'M126 18 Q160 48 194 18';
     const sideLabel = isBack ? 'Back' : 'Front';
+    const chosenGraphic = graphicOverride !== null ? graphicOverride : (isBack ? 'back-emblem' : product.graphic);
     return `
       <svg class="wap-tee-svg" viewBox="0 0 320 280" role="img" aria-label="${esc(product.name)} ${sideLabel} view in ${esc(color.label)}">
         <path d="M90 24 L126 18 Q160 ${isBack ? '26' : '42'} 194 18 L230 24 L306 72 L276 126 L246 110 L246 262 L74 262 L74 110 L44 126 L14 72 Z"
@@ -132,8 +182,123 @@
         <path d="${neckCurve}" fill="none" stroke="${collarStroke}" stroke-width="4" />
         ${isBack ? `<line x1="145" y1="31" x2="175" y2="31" stroke="${collarStroke}" stroke-width="2" />` : ''}
         <line x1="76" y1="254" x2="244" y2="254" stroke="${hemStroke}" stroke-width="1.5" stroke-dasharray="4 3" />
-        ${isBack ? renderBackLogoSvg(color) : teeGraphicSvg(product.graphic, color)}
+        ${teeGraphicSvg(chosenGraphic, color)}
       </svg>
+    `;
+  }
+
+  function customPricing(frontGraphic, backGraphic) {
+    const cfg = state.catalog?.customBuilder;
+    if (!cfg) return { unitPrice: 34, label: 'Front + Back Combo' };
+    const count = (frontGraphic !== 'none' ? 1 : 0) + (backGraphic !== 'none' ? 1 : 0);
+    if (count === 2) return { unitPrice: roundMoney(cfg.doubleSidePrice), label: 'Front + Back Combo' };
+    if (count === 1) return { unitPrice: roundMoney(cfg.singleSidePrice), label: 'Single-Side Print' };
+    return { unitPrice: roundMoney(cfg.blankPrice), label: 'Blank Tee' };
+  }
+
+  function resolveCartItemInfo(entry) {
+    const customCfg = state.catalog?.customBuilder;
+    const baseProduct = state.catalog?.products?.[0];
+    if (customCfg && entry.productId === customCfg.productId) {
+      const colors = baseProduct?.colors || [];
+      const color = colors.find(c => c.id === entry.colorId) || colors[0];
+      const gfxMap = new Map((customCfg.graphics || []).map(g => [g.id, g.label]));
+      const frontId = gfxMap.has(entry.frontGraphic) ? entry.frontGraphic : customCfg.defaultFrontGraphic;
+      const backId = gfxMap.has(entry.backGraphic) ? entry.backGraphic : customCfg.defaultBackGraphic;
+      const pricing = customPricing(frontId, backId);
+      return {
+        name: customCfg.name,
+        meta: `${color.label} · Size ${entry.size} · Front: ${gfxMap.get(frontId)} · Back: ${gfxMap.get(backId)}`,
+        colorLabel: color.label,
+        unitPrice: pricing.unitPrice
+      };
+    }
+    const p = state.catalog?.products?.find(x => x.id === entry.productId);
+    if (!p) return null;
+    const color = p.colors.find(c => c.id === entry.colorId) || p.colors[0];
+    return {
+      name: p.name,
+      meta: `${color.label} · Size ${entry.size}`,
+      colorLabel: color.label,
+      unitPrice: roundMoney(p.price)
+    };
+  }
+
+  function renderCustomBuilder() {
+    const mount = document.getElementById('customBuilder');
+    const cfg = state.catalog?.customBuilder;
+    const baseProduct = state.catalog?.products?.[0];
+    if (!mount || !cfg || !baseProduct) return;
+
+    const colors = baseProduct.colors;
+    const sizes = baseProduct.sizes;
+    const color = colors.find(c => c.id === state.custom.colorId) || colors[0];
+    const pricing = customPricing(state.custom.frontGraphic, state.custom.backGraphic);
+    const badge = document.getElementById('customPrintBadge');
+    if (badge) badge.textContent = `${pricing.label} — ${money(pricing.unitPrice)}`;
+
+    const fakeProduct = { name: cfg.name };
+    mount.innerHTML = `
+      <div class="wap-builder-preview">
+        <div class="wap-builder-stage">
+          <span class="wap-stage-label">Front</span>
+          ${renderTeeSvg(fakeProduct, color, 'front', state.custom.frontGraphic)}
+        </div>
+        <div class="wap-builder-stage">
+          <span class="wap-stage-label">Back</span>
+          ${renderTeeSvg(fakeProduct, color, 'back', state.custom.backGraphic)}
+        </div>
+      </div>
+      <div class="wap-builder-controls">
+        <div class="wap-control-row">
+          <span class="wap-control-label">Front Graphic</span>
+          <div class="wap-graphic-grid">
+            ${cfg.graphics.map(g => `
+              <button type="button" class="wap-graphic-btn ${state.custom.frontGraphic === g.id ? 'active' : ''}"
+                      data-custom-action="front" data-value="${esc(g.id)}"
+                      data-testid="custom-front-${esc(g.id)}">${esc(g.label)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="wap-control-row">
+          <span class="wap-control-label">Back Graphic</span>
+          <div class="wap-graphic-grid">
+            ${cfg.graphics.map(g => `
+              <button type="button" class="wap-graphic-btn ${state.custom.backGraphic === g.id ? 'active' : ''}"
+                      data-custom-action="back" data-value="${esc(g.id)}"
+                      data-testid="custom-back-${esc(g.id)}">${esc(g.label)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="wap-control-row">
+          <span class="wap-control-label">Color — ${esc(color.label)}</span>
+          <div class="wap-swatches">
+            ${colors.map(c => `
+              <button type="button" class="wap-swatch ${c.id === color.id ? 'active' : ''}"
+                      style="background:${esc(c.hex)}" title="${esc(c.label)}" aria-label="${esc(c.label)}"
+                      data-custom-action="color" data-value="${esc(c.id)}"
+                      data-testid="custom-color-${esc(c.id)}"></button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="wap-control-row">
+          <span class="wap-control-label">Size</span>
+          <div class="wap-sizes">
+            ${sizes.map(sz => `
+              <button type="button" class="wap-size-btn ${state.custom.size === sz ? 'active' : ''}"
+                      data-custom-action="size" data-value="${esc(sz)}">${esc(sz)}</button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="wap-builder-summary">
+          <span class="wap-mini-meta">${esc(pricing.label)}</span>
+          <strong>${money(pricing.unitPrice)}</strong>
+        </div>
+        <button type="button" class="wap-btn wap-btn-primary wap-btn-block wap-btn-lg"
+                data-custom-action="add" data-testid="add-custom-tee">
+          Add Custom Tee to Preview Cart — ${money(pricing.unitPrice)}
+        </button>
+      </div>
     `;
   }
 
@@ -149,21 +314,18 @@
   }
 
   function calculateLocalTotals(stateCode, shippingMethod) {
-    const byId = new Map(state.catalog.products.map(p => [p.id, p]));
     const items = state.cart.map(entry => {
-      const p = byId.get(entry.productId);
-      if (!p) return null;
-      const color = p.colors.find(c => c.id === entry.colorId) || p.colors[0];
+      const info = resolveCartItemInfo(entry);
+      if (!info) return null;
       const qty = Math.max(1, Math.min(25, Math.floor(Number(entry.quantity) || 1)));
-      const unitPrice = roundMoney(p.price);
       return {
-        productId: p.id,
-        name: p.name,
-        colorLabel: color.label,
+        productId: entry.productId,
+        name: info.name,
+        colorLabel: info.meta,
         size: entry.size,
         quantity: qty,
-        unitPrice,
-        lineTotal: roundMoney(unitPrice * qty)
+        unitPrice: info.unitPrice,
+        lineTotal: roundMoney(info.unitPrice * qty)
       };
     }).filter(Boolean);
 
@@ -282,10 +444,9 @@
 
   function cartSubtotalValue() {
     if (!state.catalog) return 0;
-    const byId = new Map(state.catalog.products.map(p => [p.id, p]));
     return state.cart.reduce((sum, item) => {
-      const p = byId.get(item.productId);
-      return sum + (p ? p.price * item.quantity : 0);
+      const info = resolveCartItemInfo(item);
+      return sum + (info ? info.unitPrice * item.quantity : 0);
     }, 0);
   }
 
@@ -310,16 +471,14 @@
       return;
     }
 
-    const byId = new Map(state.catalog.products.map(p => [p.id, p]));
     list.innerHTML = state.cart.map((item, idx) => {
-      const p = byId.get(item.productId);
-      if (!p) return '';
-      const color = p.colors.find(c => c.id === item.colorId) || p.colors[0];
+      const info = resolveCartItemInfo(item);
+      if (!info) return '';
       return `
         <div class="wap-cart-item">
           <div>
-            <div class="wap-cart-item-title">${esc(p.name)}</div>
-            <div class="wap-cart-item-meta">${esc(color.label)} · Size ${esc(item.size)}</div>
+            <div class="wap-cart-item-title">${esc(info.name)}</div>
+            <div class="wap-cart-item-meta">${esc(info.meta)}</div>
             <div class="wap-cart-item-controls">
               <button type="button" class="wap-qty-btn" data-cart-action="dec" data-idx="${idx}" aria-label="Decrease quantity">−</button>
               <span>${item.quantity}</span>
@@ -327,7 +486,7 @@
               <button type="button" class="wap-remove-btn" data-cart-action="remove" data-idx="${idx}">Remove</button>
             </div>
           </div>
-          <div class="wap-cart-item-price">${money(p.price * item.quantity)}</div>
+          <div class="wap-cart-item-price">${money(info.unitPrice * item.quantity)}</div>
         </div>
       `;
     }).join('');
@@ -390,7 +549,7 @@
       <div class="wap-mini-row">
         <div>
           <strong>${esc(it.name)}</strong> × ${it.quantity}
-          <div class="wap-mini-meta">${esc(it.colorLabel)} · ${esc(it.size)}</div>
+          <div class="wap-mini-meta">${esc(it.colorLabel)}</div>
         </div>
         <span>${money(it.lineTotal)}</span>
       </div>
@@ -444,6 +603,47 @@
         renderCart();
         const color = product.colors.find(c => c.id === sel.colorId) || product.colors[0];
         showToast(`Added ${product.name} (${color.label}, ${sel.size}) to preview cart.`);
+      }
+    });
+
+    document.getElementById('customBuilder')?.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-custom-action]');
+      if (!btn) return;
+      const action = btn.dataset.customAction;
+      const value = btn.dataset.value;
+      if (action === 'front') {
+        state.custom.frontGraphic = value;
+        renderCustomBuilder();
+      } else if (action === 'back') {
+        state.custom.backGraphic = value;
+        renderCustomBuilder();
+      } else if (action === 'color') {
+        state.custom.colorId = value;
+        renderCustomBuilder();
+      } else if (action === 'size') {
+        state.custom.size = value;
+        renderCustomBuilder();
+      } else if (action === 'add') {
+        const cfg = state.catalog.customBuilder;
+        const existing = state.cart.find(i =>
+          i.productId === cfg.productId &&
+          i.colorId === state.custom.colorId &&
+          i.size === state.custom.size &&
+          i.frontGraphic === state.custom.frontGraphic &&
+          i.backGraphic === state.custom.backGraphic
+        );
+        if (existing) existing.quantity += 1;
+        else state.cart.push({
+          productId: cfg.productId,
+          frontGraphic: state.custom.frontGraphic,
+          backGraphic: state.custom.backGraphic,
+          colorId: state.custom.colorId,
+          size: state.custom.size,
+          quantity: 1
+        });
+        saveCart();
+        renderCart();
+        showToast('Added Custom World AI Police Tee to preview cart.');
       }
     });
 
@@ -503,6 +703,7 @@
       banner.innerHTML = `<strong>Preview Mode:</strong> ${esc(state.catalog.orderingNotice.replace(/^Preview Mode\s*—\s*/i, ''))}`;
     }
     renderProducts();
+    renderCustomBuilder();
     renderProviderStatus();
     populateStates();
     renderCart();
