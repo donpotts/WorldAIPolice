@@ -1,5 +1,6 @@
 (() => {
   const CART_KEY = 'wap-swag-preview-cart-v1';
+  const THEME_KEY = 'wap-swag-theme';
   const state = {
     catalog: null,
     cart: loadCart(),
@@ -577,6 +578,17 @@
     document.getElementById('checkoutModal').classList.add('hidden');
   }
 
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    if (isLight) document.documentElement.dataset.theme = 'light';
+    else delete document.documentElement.dataset.theme;
+    const btn = document.getElementById('btnThemeToggle');
+    if (btn) {
+      btn.textContent = isLight ? '🌙 Dark' : '☀ Light';
+      btn.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+  }
+
   function wireEvents() {
     document.getElementById('productGrid').addEventListener('click', e => {
       const btn = e.target.closest('button[data-action]');
@@ -688,6 +700,11 @@
     document.getElementById('btnHeroCheckoutInfo').addEventListener('click', () => {
       document.getElementById('payments')?.scrollIntoView({ behavior: 'smooth' });
     });
+    document.getElementById('btnThemeToggle')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem(THEME_KEY, next); } catch {}
+      applyTheme(next);
+    });
     document.getElementById('btnTopCbt').addEventListener('click', () => {
       if (typeof window.onTopCbtClick === 'function') window.onTopCbtClick();
       else if (typeof window.openCbtCoachModal === 'function') window.openCbtCoachModal('recorder');
@@ -695,6 +712,9 @@
   }
 
   async function init() {
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; } catch {}
+    applyTheme(savedTheme);
     const res = await fetch('./data/products.json');
     if (!res.ok) throw new Error(`Catalog load failed (${res.status}).`);
     state.catalog = await res.json();
